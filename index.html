@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scouted444</title>
+<meta name="description" content="Games, homebrew operating systems and web apps by Scouted444.">
+<meta name="theme-color" content="#2b4bff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232b4bff'/%3E%3Crect x='7' y='7' width='8' height='8' rx='2' fill='%23fff'/%3E%3Crect x='17' y='7' width='8' height='8' rx='2' fill='%23ff5a36'/%3E%3Crect x='7' y='17' width='8' height='8' rx='2' fill='%23ffd23f'/%3E%3Crect x='17' y='17' width='8' height='8' rx='2' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE  confident maker's shelf: playful but tidy
+IDEA   a desktop home screen; every project is an app icon you can open
+PICTURE a big window full of project icons sitting on the blue hero band
+COLOUR electric blue band, white ground, tomato accent, sunny yellow as a third pop
+TYPE   Archivo heavy for titles, Inter for text
+*/
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0d0e13);--bg2:light-dark(#f2f4fb,#161822);
+  --ink:light-dark(#101014,#eef0f6);--ink2:light-dark(#5a5d6b,#a3a7b8);
+  --line:light-dark(#e2e5ef,#262938);--band:light-dark(#2b4bff,#1c2fb8);
+  --acc:#ff5a36;--sun:#ffd23f;--card:light-dark(#ffffff,#151722)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{background:var(--band);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 0 clamp(36px,6vw,80px)}
+nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-bottom:clamp(28px,5vw,56px)}
+.logo{display:flex;align-items:center;gap:10px;font:800 19px Archivo,sans-serif;text-decoration:none}
+.logo i{width:26px;height:26px;border-radius:7px;background:conic-gradient(from 90deg,#fff 0 25%,var(--acc) 0 50%,#fff 0 75%,var(--sun) 0);display:inline-block}
+nav .sp{flex:1}
+nav a.l{text-decoration:none;font-weight:600;font-size:15px;opacity:.9;padding:10px 4px}
+nav a.l:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,5.2vw,52px);line-height:1.05;text-wrap:balance;font-weight:800}
+.hero p{font-size:17px;opacity:.9;max-width:44ch;margin:16px 0 24px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;font-weight:600;text-decoration:none;border:2px solid #fff}
+.btn.solid{background:#fff;color:#1a2bb0}.btn:hover{transform:translateY(-1px)}
+/* the window picture */
+.win{background:light-dark(#f7f8ff,#11131d);color:var(--ink);border-radius:16px;box-shadow:0 2px 0 rgba(0,0,0,.15),0 30px 60px -20px rgba(0,0,30,.55);overflow:hidden;border:1px solid rgba(255,255,255,.25)}
+.bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:light-dark(#e8ebfa,#1b1e2c);font:600 13px Inter,sans-serif;color:var(--ink2)}
+.bar b{width:11px;height:11px;border-radius:50%;background:var(--acc)}.bar b:nth-child(2){background:var(--sun)}.bar b:nth-child(3){background:#3ccf7a}
+.bar span{margin-left:8px}
+.icons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2vw,20px) 8px;padding:clamp(16px,3vw,28px)}
+.ic{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;font-size:13px;font-weight:600;text-align:center;padding:6px 2px;border-radius:12px}
+.ic:hover{background:light-dark(#e6eaff,#1e2232)}
+.ic svg{width:clamp(48px,6vw,62px);height:clamp(48px,6vw,62px);filter:drop-shadow(0 4px 6px rgba(0,0,40,.18));transition:transform .2s}
+.ic:hover svg{transform:translateY(-3px) rotate(-3deg)}
+.ic small{display:block;font-weight:500;color:var(--ink2);font-size:11px}
+/* sections */
+section{padding:clamp(36px,5vw,72px) 0}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.sh h2{font-size:clamp(26px,3vw,34px)}
+.sh p{margin:0;color:var(--ink2)}
+.live{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+.lc{display:grid;grid-template-rows:auto 1fr auto;gap:10px;padding:22px;border-radius:18px;background:var(--bg2);text-decoration:none;border:2px solid transparent;transition:border-color .15s,transform .15s}
+.lc:hover{border-color:var(--band);transform:translateY(-2px)}
+.lc h3{font-size:22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lc p{margin:0;color:var(--ink2)}
+.url{font-size:14px;font-weight:600;color:var(--band);overflow-wrap:anywhere}
+:root[data-theme=dark] .url{color:#8ea0ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .url{color:#8ea0ff}}
+.tag{font:600 12px Inter,sans-serif;padding:3px 9px;border-radius:999px;background:var(--sun);color:#3a2c00;letter-spacing:0}
+.tag.off{background:var(--line);color:var(--ink2)}
+.groups{display:grid;gap:clamp(28px,4vw,44px)}
+.grp h3{font-size:19px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.grp h3::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--c)}
+.repos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.rp{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;text-decoration:none;background:var(--card)}
+.rp:hover{border-color:var(--ink2)}
+.rp b{font-size:16px}
+.rp p{margin:0;font-size:15px;color:var(--ink2)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink2);margin-top:auto;padding-top:4px}
+.meta span{white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--lc,#999)}
+footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area-inset-bottom));color:var(--ink2);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+@media(max-width:600px){.icons{grid-template-columns:repeat(3,minmax(0,1fr))}nav a.l.opt{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="./"><i aria-hidden="true"></i>Scouted444</a>
+      <span class="sp"></span>
+      <a class="l" href="#live">Live sites</a>
+      <a class="l" href="#repos">Projects</a>
+      <a class="l opt" href="https://github.com/Scouted444">GitHub</a>
+    </nav>
+    <div class="hero">
+      <div>
+        <h1>Games, homebrew OSes and web apps.</h1>
+        <p>Everything I build in one place. Open a live site, or dig into the code and grab a release.</p>
+        <div class="cta">
+          <a class="btn solid" href="#live">Open live sites</a>
+          <a class="btn" href="https://github.com/Scouted444">All repos on GitHub</a>
+        </div>
+      </div>
+      <div class="win" role="group" aria-label="Project shortcuts">
+        <div class="bar"><b></b><b></b><b></b><span>scouted444 — desktop</span></div>
+        <div class="icons" id="icons"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="live"><div class="wrap">
+    <div class="sh"><h2>Live sites</h2><p>Open these right in your browser.</p></div>
+    <div class="live" id="liveList"></div>
+  </div></section>
+
+  <section id="repos" style="background:var(--bg2)"><div class="wrap">
+    <div class="sh"><h2>Best projects</h2><p id="sync">Source code, builds and releases.</p></div>
+    <div class="groups" id="groups"></div>
+  </div></section>
+</main>
+
+<footer><div class="wrap"><span>© Scouted444</span><a href="https://github.com/Scouted444">github.com/Scouted444</a></div></footer>
+
+<script>
+{
+const GH = 'https://github.com/Scouted444/';
+const LIVE = [
+  { name: 'Scriptroom', url: 'https://scouted444.github.io/scriptroom/', text: 'Write screenplays on any device, formatted as you type. Invite-only: needs a signup code.', tag: 'Invite-only' },
+  { name: 'Hivemind', url: 'https://scouted444.github.io/hivemind/', text: 'Short-video app with karma, so you can tell who actually knows what they’re talking about.', tag: 'Paused', off: true },
+  { name: 'WiiDesk Extended', url: 'https://scouted444.github.io/WiiDesk-Extended-Unofficial-/', text: 'An unofficial extension of WiiDesk, the Wii-style desktop in your browser.' },
+  { name: 'Latchkey', url: 'https://latchkey.pages.dev', text: 'Latchkey for iOS.' }
+];
+const GROUPS = [
+  { title: 'Games', c: '#ff5a36', repos: [
+    ['WobblyHours', 'Wobbly Hours', '3D physics hangout game for 2–16 players: lobbies, room codes, a character customizer and three maps to goof around in.'],
+    ['blindboxwars', 'Blind Box Wars', 'First-person Unity game about running a blind-box collectible empire.'],
+    ['motorworks', 'Motorworks', 'Minecraft Fabric 1.20.1 car mod: sedan, sports car and pickup.'],
+  ]},
+  { title: 'Homebrew & retro', c: '#ffd23f', repos: [
+    ['cubexp', 'CubeXP', 'A Windows XP-style homebrew “OS” for the Nintendo GameCube, on real hardware or an emulator.'],
+    ['pocketlife', 'PocketLife', 'Sims-style life sim homebrew for the Nintendo DS.'],
+    ['WiiDesk-Extended-Unofficial-', 'WiiDesk Extended', 'Unofficial extension of the WiiDesk browser desktop.'],
+    ['retro-msn-chat', 'Retro MSN Chat', 'A modern-ish remake of MSN Messenger.'],
+    ['kpa-creator', 'KPA Creator', 'Makes .kpa files for the VTech product lineup.'],
+  ]},
+  { title: 'Apps & tools', c: '#2b4bff', repos: [
+    ['scriptroom', 'Scriptroom', 'Invite-only screenplay writer: auto-formatting, scene outline, versions, PDF / Fountain / Final Draft export.'],
+    ['hivemind', 'Hivemind', 'Short-video social app with Reddit-style karma.'],
+    ['Wisp-Web', 'Wisp Web', 'An alternate internet, written in Rust.'],
+    ['latchkey', 'Latchkey', 'Latchkey for iOS.'],
+    ['GMod-Vault-Installer', 'GMod Vault Installer', 'Installs addons, maps, dupes and saves from GMod Vault.'],
+  ]}
+];
+const ICONS = [
+  ['Scriptroom', 'https://scouted444.github.io/scriptroom/', 'Live', '#ff5a36', '<rect x="16" y="8" width="32" height="46" rx="4" fill="#fff"/><rect x="12" y="10" width="32" height="46" rx="4" fill="COL"/><circle cx="20" cy="20" r="2.6" fill="#ffd23f"/><circle cx="20" cy="46" r="2.6" fill="#ffd23f"/><rect x="26" y="26" width="13" height="3" rx="1.5" fill="#fff"/><rect x="28" y="32" width="9" height="2.5" rx="1.2" fill="#fff" opacity=".7"/>'],
+  ['Hivemind', 'https://scouted444.github.io/hivemind/', 'Paused', '#16b886', '<rect x="14" y="6" width="36" height="52" rx="9" fill="COL"/><path d="M28 24l12 8-12 8z" fill="#fff"/><rect x="24" y="50" width="16" height="3" rx="1.5" fill="#fff" opacity=".7"/>'],
+  ['WiiDesk', 'https://scouted444.github.io/WiiDesk-Extended-Unofficial-/', 'Live', '#8fa3b8', '<rect x="8" y="12" width="48" height="34" rx="6" fill="#fff" stroke="COL" stroke-width="3"/><circle cx="32" cy="29" r="8" fill="none" stroke="#3fb6ff" stroke-width="3"/><rect x="24" y="50" width="16" height="4" rx="2" fill="COL"/>'],
+  ['Wobbly Hours', GH + 'WobblyHours', 'Game', '#ff8a1f', '<circle cx="32" cy="36" r="20" fill="COL"/><circle cx="25" cy="32" r="4" fill="#fff"/><circle cx="39" cy="30" r="5" fill="#fff"/><circle cx="25" cy="32" r="1.8"/><circle cx="40" cy="31" r="2"/><path d="M24 44q8 5 16-1" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="26" y="8" width="12" height="8" rx="3" fill="#2b4bff"/>'],
+  ['CubeXP', GH + 'cubexp', 'GameCube', '#7b5cff', '<rect x="10" y="10" width="44" height="44" rx="10" fill="COL"/><path d="M20 22h11v11H20zM33 22h11v11H33zM20 35h11v11H20zM33 35h11v11H33z" fill="#fff" opacity=".95"/><path d="M20 22h11v11H20z" fill="#ff5a36"/><path d="M33 22h11v11H33z" fill="#3ccf7a"/><path d="M20 35h11v11H20z" fill="#3fb6ff"/><path d="M33 35h11v11H33z" fill="#ffd23f"/>'],
+  ['PocketLife', GH + 'pocketlife', 'DS', '#3ccf7a', '<rect x="14" y="6" width="36" height="25" rx="4" fill="#d7dbe6"/><rect x="14" y="33" width="36" height="25" rx="4" fill="#d7dbe6"/><rect x="18" y="10" width="28" height="17" rx="2" fill="COL"/><path d="M26 22l6-6 6 6v3H26z" fill="#fff"/><rect x="18" y="37" width="28" height="17" rx="2" fill="#2b4bff" opacity=".85"/>'],
+  ['Blind Box Wars', GH + 'blindboxwars', 'Unity', '#ff6fae', '<path d="M12 24l20-10 20 10v24L32 58 12 48z" fill="COL"/><path d="M12 24l20 10 20-10" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M32 34v24" stroke="#fff" stroke-width="2.5"/><text x="32" y="30" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="Archivo,sans-serif">?</text>'],
+  ['Motorworks', GH + 'motorworks', 'MC mod', '#c0392b', '<rect x="8" y="28" width="48" height="16" rx="4" fill="COL"/><path d="M18 28l6-10h16l6 10z" fill="COL"/><rect x="25" y="20" width="14" height="7" fill="#bfe6ff"/><rect x="14" y="40" width="10" height="10" fill="#222"/><rect x="40" y="40" width="10" height="10" fill="#222"/>']
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('icons').innerHTML = ICONS.map(([n, u, s, col, svg]) =>
+  `<a class="ic" href="${u}"><svg viewBox="0 0 64 64" aria-hidden="true">${svg.replace(/COL/g, col)}</svg><span>${esc(n)}<small>${esc(s)}</small></span></a>`).join('');
+document.getElementById('liveList').innerHTML = LIVE.map(l =>
+  `<a class="lc" href="${l.url}"><h3>${esc(l.name)}${l.tag ? `<span class="tag${l.off ? ' off' : ''}">${esc(l.tag)}</span>` : ''}</h3><p>${esc(l.text)}</p><span class="url">${esc(l.url.replace(/^https:\/\//, '').replace(/\/$/, ''))} →</span></a>`).join('');
+const LANGC = { JavaScript: '#f1e05a', HTML: '#e34c26', 'C#': '#178600', C: '#555555', GDScript: '#355570', Python: '#3572A5', Rust: '#dea584', Java: '#b07219', TeX: '#3D6117' };
+function renderGroups(info) {
+  document.getElementById('groups').innerHTML = GROUPS.map(g => `<div class="grp" style="--c:${g.c}"><h3>${esc(g.title)}</h3><div class="repos">${g.repos.map(([slug, name, text]) => {
+    const r = info[slug.toLowerCase()] || {};
+    const bits = [];
+    if (r.language) bits.push(`<span><i class="dot" style="--lc:${LANGC[r.language] || '#999'}"></i>${esc(r.language)}</span>`);
+    if (r.release) bits.push(`<span>Release ${esc(r.release)}</span>`);
+    if (r.pushed) bits.push(`<span>Updated ${esc(r.pushed)}</span>`);
+    return `<a class="rp" href="${GH + slug}"><b>${esc(name)}</b><p>${esc(text)}</p>${bits.length ? `<div class="meta">${bits.join('')}</div>` : ''}</a>`;
+  }).join('')}</div></div>`).join('');
+}
+renderGroups({});
+const ago = d => { const days = Math.floor((Date.now() - new Date(d)) / 864e5); if (days < 1) return 'today'; if (days < 2) return 'yesterday'; if (days < 30) return days + ' days ago'; const m = Math.floor(days / 30); return m < 12 ? m + (m > 1 ? ' months' : ' month') + ' ago' : Math.floor(m / 12) + 'y ago'; };
+fetch('https://api.github.com/users/Scouted444/repos?per_page=100').then(r => r.ok ? r.json() : []).then(async list => {
+  const info = {};
+  list.forEach(r => info[r.name.toLowerCase()] = { language: r.language, pushed: ago(r.pushed_at) });
+  renderGroups(info);
+  const withRel = ['WobblyHours', 'blindboxwars', 'cubexp', 'pocketlife'];
+  await Promise.all(withRel.map(n => fetch(`https://api.github.com/repos/Scouted444/${n}/releases/latest`).then(r => r.ok ? r.json() : null).then(j => { if (j && info[n.toLowerCase()]) info[n.toLowerCase()].release = j.tag_name; }).catch(() => {})));
+  renderGroups(info);
+}).catch(() => {});
+}
+</script>
+</body>
+</html>
