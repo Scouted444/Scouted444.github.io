@@ -5,122 +5,185 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Scouted444</title>
 <meta name="description" content="Games, homebrew operating systems and web apps by Scouted444.">
-<meta name="theme-color" content="#2b4bff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232b4bff'/%3E%3Crect x='7' y='7' width='8' height='8' rx='2' fill='%23fff'/%3E%3Crect x='17' y='7' width='8' height='8' rx='2' fill='%23ff5a36'/%3E%3Crect x='7' y='17' width='8' height='8' rx='2' fill='%23ffd23f'/%3E%3Crect x='17' y='17' width='8' height='8' rx='2' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#1f3cff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f3cff'/%3E%3Crect x='7' y='7' width='8' height='8' rx='2' fill='%23fff'/%3E%3Crect x='17' y='7' width='8' height='8' rx='2' fill='%23ff5a36'/%3E%3Crect x='7' y='17' width='8' height='8' rx='2' fill='%23ffd23f'/%3E%3Crect x='17' y='17' width='8' height='8' rx='2' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 /*
-VOICE  confident maker's shelf: playful but tidy
-IDEA   a desktop home screen; every project is an app icon you can open
-PICTURE a big window full of project icons sitting on the blue hero band
-COLOUR electric blue band, white ground, tomato accent, sunny yellow as a third pop
-TYPE   Archivo heavy for titles, Inter for text
+VOICE  a homebrew-OS kid's home screen: playful, loud, still tidy
+IDEA   the homepage IS an operating system: wallpaper, desktop icons, draggable windows, taskbar
+PICTURE the full-screen desktop with a welcome window and a live GitHub stats window
+COLOUR electric blue wallpaper, white windows, tomato + sunny yellow accents
+TYPE   Archivo black for titles, Inter for text, JetBrains Mono for system bits
 */
 :root{color-scheme:light dark;
-  --bg:light-dark(#ffffff,#0d0e13);--bg2:light-dark(#f2f4fb,#161822);
-  --ink:light-dark(#101014,#eef0f6);--ink2:light-dark(#5a5d6b,#a3a7b8);
-  --line:light-dark(#e2e5ef,#262938);--band:light-dark(#2b4bff,#1c2fb8);
-  --acc:#ff5a36;--sun:#ffd23f;--card:light-dark(#ffffff,#151722)}
+  --bg:light-dark(#ffffff,#0b0c12);--bg2:light-dark(#f1f3fb,#131521);
+  --ink:light-dark(#0f1016,#eef0f7);--ink2:light-dark(#575b6b,#a5a9ba);
+  --line:light-dark(#dfe3ef,#272a3a);--win:light-dark(#ffffff,#161826);--winbar:light-dark(#eef1ff,#1f2335);
+  --wall:light-dark(#1f3cff,#14239e);--acc:#ff5a36;--sun:#ffd23f;--mint:#2fd08a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;margin:0}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.025em;margin:0}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
-.band{background:var(--band);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 0 clamp(36px,6vw,80px)}
-nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-bottom:clamp(28px,5vw,56px)}
-.logo{display:flex;align-items:center;gap:10px;font:800 19px Archivo,sans-serif;text-decoration:none}
-.logo i{width:26px;height:26px;border-radius:7px;background:conic-gradient(from 90deg,#fff 0 25%,var(--acc) 0 50%,#fff 0 75%,var(--sun) 0);display:inline-block}
-nav .sp{flex:1}
-nav a.l{text-decoration:none;font-weight:600;font-size:15px;opacity:.9;padding:10px 4px}
-nav a.l:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
-.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(38px,5.2vw,52px);line-height:1.05;text-wrap:balance;font-weight:800}
-.hero p{font-size:17px;opacity:.9;max-width:44ch;margin:16px 0 24px}
-.cta{display:flex;gap:10px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;font-weight:600;text-decoration:none;border:2px solid #fff}
-.btn.solid{background:#fff;color:#1a2bb0}.btn:hover{transform:translateY(-1px)}
-/* the window picture */
-.win{background:light-dark(#f7f8ff,#11131d);color:var(--ink);border-radius:16px;box-shadow:0 2px 0 rgba(0,0,0,.15),0 30px 60px -20px rgba(0,0,30,.55);overflow:hidden;border:1px solid rgba(255,255,255,.25)}
-.bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:light-dark(#e8ebfa,#1b1e2c);font:600 13px Inter,sans-serif;color:var(--ink2)}
-.bar b{width:11px;height:11px;border-radius:50%;background:var(--acc)}.bar b:nth-child(2){background:var(--sun)}.bar b:nth-child(3){background:#3ccf7a}
-.bar span{margin-left:8px}
-.icons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2vw,20px) 8px;padding:clamp(16px,3vw,28px)}
-.ic{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;font-size:13px;font-weight:600;text-align:center;padding:6px 2px;border-radius:12px}
-.ic:hover{background:light-dark(#e6eaff,#1e2232)}
-.ic svg{width:clamp(48px,6vw,62px);height:clamp(48px,6vw,62px);filter:drop-shadow(0 4px 6px rgba(0,0,40,.18));transition:transform .2s}
-.ic:hover svg{transform:translateY(-3px) rotate(-3deg)}
-.ic small{display:block;font-weight:500;color:var(--ink2);font-size:11px}
-/* sections */
-section{padding:clamp(36px,5vw,72px) 0}
-.sh{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
-.sh h2{font-size:clamp(26px,3vw,34px)}
-.sh p{margin:0;color:var(--ink2)}
-.live{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
-.lc{display:grid;grid-template-rows:auto 1fr auto;gap:10px;padding:22px;border-radius:18px;background:var(--bg2);text-decoration:none;border:2px solid transparent;transition:border-color .15s,transform .15s}
-.lc:hover{border-color:var(--band);transform:translateY(-2px)}
-.lc h3{font-size:22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.lc p{margin:0;color:var(--ink2)}
-.url{font-size:14px;font-weight:600;color:var(--band);overflow-wrap:anywhere}
-:root[data-theme=dark] .url{color:#8ea0ff}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .url{color:#8ea0ff}}
-.tag{font:600 12px Inter,sans-serif;padding:3px 9px;border-radius:999px;background:var(--sun);color:#3a2c00;letter-spacing:0}
-.tag.off{background:var(--line);color:var(--ink2)}
-.groups{display:grid;gap:clamp(28px,4vw,44px)}
-.grp h3{font-size:19px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
-.grp h3::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--c)}
-.repos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
-.rp{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;text-decoration:none;background:var(--card)}
-.rp:hover{border-color:var(--ink2)}
-.rp b{font-size:16px}
+
+/* ===== desktop ===== */
+.desk{position:relative;min-height:max(640px,92vh);min-height:max(640px,92svh);background:
+  radial-gradient(1200px 600px at 80% -10%,rgba(255,255,255,.22),transparent 60%),
+  radial-gradient(900px 700px at -10% 110%,rgba(255,90,54,.35),transparent 60%),
+  var(--wall);color:#fff;overflow:hidden;isolation:isolate}
+.desk::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.18) 1px,transparent 1.2px);background-size:22px 22px;mask-image:linear-gradient(#000,transparent 85%)}
+.blob{position:absolute;z-index:-1;border-radius:50%;filter:blur(2px);opacity:.9}
+.b1{width:340px;height:340px;right:6%;bottom:8%;background:var(--sun);animation:float 14s ease-in-out infinite}
+.b2{width:180px;height:180px;right:30%;top:12%;background:var(--acc);animation:float 11s ease-in-out infinite reverse}
+@keyframes float{50%{transform:translate(-30px,24px) scale(1.06)}}
+.icons{position:absolute;top:calc(18px + env(safe-area-inset-top));left:max(18px,env(safe-area-inset-left));display:grid;grid-auto-flow:column;grid-template-rows:repeat(5,auto);gap:6px 10px;z-index:2}
+.ic{width:92px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px;border-radius:12px;text-decoration:none;font-size:13px;font-weight:600;text-align:center;text-shadow:0 1px 2px rgba(0,0,40,.5);animation:pop .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i)*60ms + 250ms)}
+.ic:hover,.ic:focus-visible{background:rgba(255,255,255,.16)}
+.ic svg{width:54px;height:54px;filter:drop-shadow(0 6px 8px rgba(0,0,40,.35));transition:transform .2s}
+.ic:hover svg{transform:translateY(-4px) rotate(-4deg)}
+@keyframes pop{from{opacity:0;transform:scale(.4) translateY(10px)}}
+.w{position:absolute;background:var(--win);color:var(--ink);border-radius:14px;box-shadow:0 2px 0 rgba(0,0,0,.12),0 40px 80px -24px rgba(0,0,40,.6);border:1px solid rgba(255,255,255,.35);overflow:hidden;animation:open .45s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes open{from{opacity:0;transform:scale(.92) translateY(20px)}}
+.w.front{z-index:5}
+.tb{display:flex;align-items:center;gap:8px;padding:9px 12px;background:var(--winbar);font:500 13px "JetBrains Mono",monospace;color:var(--ink2);cursor:grab;user-select:none;touch-action:none}
+.tb:active{cursor:grabbing}
+.tb .dots{display:flex;gap:6px}.tb .dots i{width:11px;height:11px;border-radius:50%;background:var(--acc)}.tb .dots i:nth-child(2){background:var(--sun)}.tb .dots i:nth-child(3){background:var(--mint)}
+.tb span{flex:1;text-align:center;margin-right:40px}
+#wWelcome{left:clamp(230px,22vw,360px);top:9%;width:min(620px,50vw);z-index:4}
+#wWelcome .body{padding:clamp(22px,3vw,34px)}
+#wWelcome h1{font-size:clamp(44px,6vw,76px);line-height:.95;font-weight:900}
+#wWelcome h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),#ff9a3d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.typed{font:500 15px "JetBrains Mono",monospace;color:var(--ink2);margin:14px 0 22px;min-height:1.6em}
+.typed::after{content:"";display:inline-block;width:9px;height:1.1em;background:var(--acc);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;font-weight:600;text-decoration:none;border:2px solid var(--ink);transition:transform .15s,box-shadow .15s}
+.btn.solid{background:var(--ink);color:var(--win)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--acc)}
+#wStats{right:max(4vw,24px);top:16%;width:290px;z-index:3;animation-delay:.15s}
+#wTerm{left:clamp(300px,40vw,620px);top:56%;width:min(470px,40vw);z-index:3;animation-delay:.3s;background:#0d0f1a;color:#e6e8f2;border-color:rgba(255,255,255,.18)}
+#wTerm .tb{background:#1a1d2e;color:#9aa0b8}
+#wTerm pre{margin:0;padding:14px 18px 18px;font:500 13.5px/1.7 "JetBrains Mono",monospace;white-space:pre-wrap}
+#wTerm .p{color:#2fd08a}#wTerm a{text-decoration:none;color:var(--k)}#wTerm a:hover{text-decoration:underline}
+#wTerm .cur{display:inline-block;width:8px;height:1em;background:#e6e8f2;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+#wStats .body{padding:16px 18px;display:grid;gap:10px}
+.st{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px dashed var(--line);padding-bottom:8px}
+.st:last-child{border:0;padding:0}
+.st span{color:var(--ink2);font-size:14px}
+.st b{font:800 22px Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.st b small{font:500 13px Inter,sans-serif;color:var(--ink2)}
+.task{position:absolute;left:0;right:0;bottom:0;height:calc(52px + env(safe-area-inset-bottom));padding:0 12px env(safe-area-inset-bottom);display:flex;align-items:center;gap:8px;background:rgba(8,12,50,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.18);z-index:6}
+.start{display:flex;align-items:center;gap:8px;height:38px;padding:0 14px 0 8px;border-radius:10px;background:rgba(255,255,255,.14);font:800 15px Archivo,sans-serif;text-decoration:none;border:0;color:#fff;cursor:pointer}
+.start i{width:22px;height:22px;border-radius:6px;background:conic-gradient(from 90deg,#fff 0 25%,var(--acc) 0 50%,#fff 0 75%,var(--sun) 0)}
+.start:hover{background:rgba(255,255,255,.24)}
+.tab{height:38px;display:flex;align-items:center;padding:0 12px;border-radius:10px;font:500 13px "JetBrains Mono",monospace;background:rgba(255,255,255,.08);border-bottom:2px solid var(--sun);text-decoration:none;white-space:nowrap}
+.task .sp{flex:1}
+.clock{font:500 14px "JetBrains Mono",monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scrollhint{position:absolute;left:50%;bottom:72px;transform:translateX(-50%);font:500 13px "JetBrains Mono",monospace;opacity:.8;text-decoration:none;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+
+/* ===== sections ===== */
+section{padding:clamp(44px,6vw,90px) 0}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.sh h2{font-size:clamp(32px,4vw,48px);font-weight:900;line-height:1}
+.sh p{margin:0;color:var(--ink2);font-family:"JetBrains Mono",monospace;font-size:14px}
+.live{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.lc{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;padding:24px;border-radius:20px;text-decoration:none;background:var(--c);color:#fff;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.lc:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+.lc svg{width:72px;height:72px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.25))}
+.lc h3{font-size:26px;font-weight:900;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.lc p{margin:4px 0 8px;opacity:.92}
+.lc .u{font:500 13px "JetBrains Mono",monospace;opacity:.9;overflow-wrap:anywhere}
+.tag{font:600 12px Inter,sans-serif;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.22);letter-spacing:0}
+.groups{display:grid;gap:clamp(32px,4vw,52px)}
+.grp>h3{font-size:22px;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.grp>h3::before{content:"";width:14px;height:14px;border-radius:4px;background:var(--c)}
+.repos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.rp{display:flex;flex-direction:column;border-radius:14px;text-decoration:none;background:var(--win);border:1px solid var(--line);overflow:hidden;transition:transform .18s,box-shadow .18s,border-color .18s}
+.rp:hover{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--c);border-color:var(--c)}
+.rp .tb{cursor:pointer;background:color-mix(in srgb,var(--c) 14%,var(--win))}
+.rp .tb span{text-align:left;margin:0}
+.rp .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.rp b{font:800 19px Archivo,sans-serif;letter-spacing:-.01em}
 .rp p{margin:0;font-size:15px;color:var(--ink2)}
-.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink2);margin-top:auto;padding-top:4px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font:500 12px "JetBrains Mono",monospace;color:var(--ink2);margin-top:auto;padding-top:8px}
 .meta span{white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--lc,#999)}
-footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area-inset-bottom));color:var(--ink2);font-size:14px}
+footer{background:var(--wall);color:#fff;padding:26px 0 calc(26px + env(safe-area-inset-bottom));font:500 14px "JetBrains Mono",monospace}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
-:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
-@media(max-width:860px){.hero{grid-template-columns:1fr}}
-@media(max-width:600px){.icons{grid-template-columns:repeat(3,minmax(0,1fr))}nav a.l.opt{display:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:8px}
+
+/* ===== small screens: desktop becomes a stacked home screen ===== */
+@media(max-width:900px){
+  .desk{min-height:auto;padding:calc(18px + env(safe-area-inset-top)) 16px 92px}
+  .icons{position:static;grid-auto-flow:row;grid-template-rows:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-bottom:18px}
+  .ic{width:auto;font-size:12px}.ic svg{width:48px;height:48px}
+  .w{position:relative;left:auto!important;top:auto!important;right:auto!important;width:auto!important;margin-bottom:16px}
+  .tb{cursor:default}
+  .b1{width:220px;height:220px}.b2{display:none}
+  .scrollhint{display:none}
+  .typed{min-height:3.3em}
+  .lc{grid-template-columns:1fr}
+}
+@media(max-width:420px){.icons{grid-template-columns:repeat(3,minmax(0,1fr))}.task .tab{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="band">
-  <div class="wrap">
-    <nav>
-      <a class="logo" href="./"><i aria-hidden="true"></i>Scouted444</a>
-      <span class="sp"></span>
-      <a class="l" href="#live">Live sites</a>
-      <a class="l" href="#repos">Projects</a>
-      <a class="l opt" href="https://github.com/Scouted444">GitHub</a>
-    </nav>
-    <div class="hero">
-      <div>
-        <h1>Games, homebrew OSes and web apps.</h1>
-        <p>Everything I build in one place. Open a live site, or dig into the code and grab a release.</p>
-        <div class="cta">
-          <a class="btn solid" href="#live">Open live sites</a>
-          <a class="btn" href="https://github.com/Scouted444">All repos on GitHub</a>
-        </div>
-      </div>
-      <div class="win" role="group" aria-label="Project shortcuts">
-        <div class="bar"><b></b><b></b><b></b><span>scouted444 — desktop</span></div>
-        <div class="icons" id="icons"></div>
+<header class="desk" id="desk">
+  <span class="blob b1" aria-hidden="true"></span><span class="blob b2" aria-hidden="true"></span>
+  <nav class="icons" id="icons" aria-label="Project shortcuts"></nav>
+
+  <div class="w" id="wWelcome" role="group" aria-label="Welcome">
+    <div class="tb"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>welcome.exe</span></div>
+    <div class="body">
+      <h1>Scouted<em>444</em></h1>
+      <p class="typed" id="typed" aria-live="polite">I build games, homebrew OSes and web apps.</p>
+      <div class="cta">
+        <a class="btn solid" href="#live">Open live sites</a>
+        <a class="btn" href="#projects">See projects</a>
+        <a class="btn" href="https://github.com/Scouted444">GitHub</a>
       </div>
     </div>
+  </div>
+
+  <div class="w" id="wStats" role="group" aria-label="GitHub stats">
+    <div class="tb"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>stats.sys</span></div>
+    <div class="body">
+      <div class="st"><span>Public repos</span><b id="sRepos">17</b></div>
+      <div class="st"><span>Projects with releases</span><b id="sRel">4</b></div>
+      <div class="st"><span>Last push</span><b id="sPush"><small>loading…</small></b></div>
+    </div>
+  </div>
+
+  <div class="w" id="wTerm" role="group" aria-label="Terminal">
+    <div class="tb"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>terminal</span></div>
+    <pre id="term"></pre>
+  </div>
+
+  <a class="scrollhint" href="#live">scroll ↓</a>
+  <div class="task">
+    <a class="start" href="https://github.com/Scouted444"><i aria-hidden="true"></i>S444</a>
+    <a class="tab" href="#live">live_sites</a>
+    <a class="tab" href="#projects">projects</a>
+    <span class="sp"></span>
+    <span class="clock" id="clock"></span>
   </div>
 </header>
 
 <main>
   <section id="live"><div class="wrap">
-    <div class="sh"><h2>Live sites</h2><p>Open these right in your browser.</p></div>
+    <div class="sh"><h2>Live sites</h2><p>// open in your browser</p></div>
     <div class="live" id="liveList"></div>
   </div></section>
 
-  <section id="repos" style="background:var(--bg2)"><div class="wrap">
-    <div class="sh"><h2>Best projects</h2><p id="sync">Source code, builds and releases.</p></div>
+  <section id="projects" style="background:var(--bg2)"><div class="wrap">
+    <div class="sh"><h2>Projects</h2><p>// source, builds and releases</p></div>
     <div class="groups" id="groups"></div>
   </div></section>
 </main>
@@ -130,69 +193,129 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 <script>
 {
 const GH = 'https://github.com/Scouted444/';
-const LIVE = [
-  { name: 'Scriptroom', url: 'https://scouted444.github.io/scriptroom/', text: 'Write screenplays on any device, formatted as you type. Invite-only: needs a signup code.', tag: 'Invite-only' },
-  { name: 'Hivemind', url: 'https://scouted444.github.io/hivemind/', text: 'Short-video app with karma, so you can tell who actually knows what they’re talking about.', tag: 'Paused', off: true },
-  { name: 'WiiDesk Extended', url: 'https://scouted444.github.io/WiiDesk-Extended-Unofficial-/', text: 'An unofficial extension of WiiDesk, the Wii-style desktop in your browser.' },
-  { name: 'Latchkey', url: 'https://latchkey.pages.dev', text: 'Latchkey for iOS.' }
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ART = {
+  scriptroom: (c='#ff5a36') => `<rect x="16" y="8" width="32" height="46" rx="4" fill="#fff"/><rect x="12" y="10" width="32" height="46" rx="4" fill="${c}"/><circle cx="20" cy="20" r="2.6" fill="#ffd23f"/><circle cx="20" cy="46" r="2.6" fill="#ffd23f"/><rect x="26" y="26" width="13" height="3" rx="1.5" fill="#fff"/><rect x="28" y="32" width="9" height="2.5" rx="1.2" fill="#fff" opacity=".7"/>`,
+  wobbly: () => `<circle cx="32" cy="36" r="20" fill="#ff8a1f"/><circle cx="25" cy="32" r="4" fill="#fff"/><circle cx="39" cy="30" r="5" fill="#fff"/><circle cx="25" cy="32" r="1.8" fill="#111"/><circle cx="40" cy="31" r="2" fill="#111"/><path d="M24 44q8 5 16-1" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="26" y="8" width="12" height="8" rx="3" fill="#ffd23f"/>`,
+  cubexp: () => `<rect x="10" y="10" width="44" height="44" rx="10" fill="#7b5cff"/><path d="M20 22h11v11H20z" fill="#ff5a36"/><path d="M33 22h11v11H33z" fill="#2fd08a"/><path d="M20 35h11v11H20z" fill="#3fb6ff"/><path d="M33 35h11v11H33z" fill="#ffd23f"/>`,
+  pocketlife: () => `<rect x="14" y="6" width="36" height="25" rx="4" fill="#dfe3ee"/><rect x="14" y="33" width="36" height="25" rx="4" fill="#dfe3ee"/><rect x="18" y="10" width="28" height="17" rx="2" fill="#2fd08a"/><path d="M26 22l6-6 6 6v3H26z" fill="#fff"/><rect x="18" y="37" width="28" height="17" rx="2" fill="#3f5bff"/>`,
+  blindbox: () => `<path d="M12 24l20-10 20 10v24L32 58 12 48z" fill="#ff6fae"/><path d="M12 24l20 10 20-10" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M32 34v24" stroke="#fff" stroke-width="2.5"/><text x="32" y="29" text-anchor="middle" font-size="11" font-weight="900" fill="#fff" font-family="Archivo,sans-serif">?</text>`,
+  wisp: () => `<circle cx="32" cy="32" r="22" fill="#14b8a6"/><path d="M10 32h44M32 10c-8 8-8 36 0 44M32 10c8 8 8 36 0 44" stroke="#fff" stroke-width="2.5" fill="none"/><circle cx="46" cy="18" r="5" fill="#ffd23f"/>`,
+  msn: () => `<circle cx="24" cy="24" r="9" fill="#2fd08a"/><path d="M10 50c2-12 26-12 28 0z" fill="#2fd08a"/><circle cx="40" cy="22" r="9" fill="#3fb6ff"/><path d="M26 48c2-12 26-12 28 0z" fill="#3fb6ff"/>`,
+  latchkey: () => `<rect x="14" y="28" width="36" height="28" rx="6" fill="#ffd23f"/><path d="M22 28v-6a10 10 0 0120 0v6" stroke="#fff" stroke-width="5" fill="none"/><circle cx="32" cy="40" r="4" fill="#7a5600"/><rect x="30.5" y="42" width="3" height="7" rx="1.5" fill="#7a5600"/>`,
+  github: () => `<circle cx="32" cy="32" r="22" fill="#0f1016"/><path d="M32 16a16 16 0 00-5 31c.8.1 1.1-.3 1.1-.8v-3c-4.5 1-5.4-2-5.4-2-.7-1.9-1.8-2.4-1.8-2.4-1.5-1 .1-1 .1-1 1.6.1 2.5 1.7 2.5 1.7 1.4 2.5 3.8 1.8 4.7 1.4.1-1.1.6-1.8 1-2.2-3.6-.4-7.3-1.8-7.3-8 0-1.7.6-3.2 1.7-4.3-.2-.4-.7-2.1.2-4.3 0 0 1.3-.4 4.4 1.7a15 15 0 018 0c3-2.1 4.4-1.7 4.4-1.7.9 2.2.3 3.9.2 4.3 1 1.1 1.6 2.6 1.6 4.3 0 6.2-3.7 7.6-7.3 8 .6.5 1.1 1.5 1.1 3v4.4c0 .5.3.9 1.1.8A16 16 0 0032 16z" fill="#fff"/>`
+};
+const svg = (a, extra='') => `<svg viewBox="0 0 64 64" aria-hidden="true"${extra}>${a}</svg>`;
+
+const ICONS = [
+  ['Scriptroom', 'https://scouted444.github.io/scriptroom/', ART.scriptroom()],
+  ['Wobbly Hours', GH + 'WobblyHours', ART.wobbly()],
+  ['CubeXP', GH + 'cubexp', ART.cubexp()],
+  ['PocketLife', GH + 'pocketlife', ART.pocketlife()],
+  ['Blind Box Wars', GH + 'blindboxwars', ART.blindbox()],
+  ['Wisp Web', GH + 'Wisp-Web', ART.wisp()],
+  ['Retro MSN', GH + 'retro-msn-chat', ART.msn()],
+  ['Latchkey', 'https://latchkey.pages.dev', ART.latchkey()],
+  ['GitHub', 'https://github.com/Scouted444', ART.github()]
 ];
+document.getElementById('icons').innerHTML = ICONS.map(([n, u, a], i) => `<a class="ic" style="--i:${i}" href="${u}">${svg(a)}<span>${esc(n)}</span></a>`).join('');
+
+const LIVE = [
+  { name: 'Scriptroom', url: 'https://scouted444.github.io/scriptroom/', text: 'Write screenplays on any device, formatted as you type. Sign up with an invite code.', tag: 'Invite-only', c: '#ff5a36', art: ART.scriptroom('#c8295f') },
+  { name: 'Latchkey', url: 'https://latchkey.pages.dev', text: 'Latchkey for iOS.', c: '#1f3cff', art: ART.latchkey() }
+];
+document.getElementById('liveList').innerHTML = LIVE.map(l =>
+  `<a class="lc" style="--c:${l.c}" href="${l.url}">${svg(l.art)}<div><h3>${esc(l.name)}${l.tag ? `<span class="tag">${esc(l.tag)}</span>` : ''}</h3><p>${esc(l.text)}</p><span class="u">${esc(l.url.replace(/^https:\/\//, '').replace(/\/$/, ''))} →</span></div></a>`).join('');
+
 const GROUPS = [
   { title: 'Games', c: '#ff5a36', repos: [
     ['WobblyHours', 'Wobbly Hours', '3D physics hangout game for 2–16 players: lobbies, room codes, a character customizer and three maps to goof around in.'],
-    ['blindboxwars', 'Blind Box Wars', 'First-person Unity game about running a blind-box collectible empire.'],
-    ['motorworks', 'Motorworks', 'Minecraft Fabric 1.20.1 car mod: sedan, sports car and pickup.'],
+    ['blindboxwars', 'Blind Box Wars', 'First-person Unity game about running a blind-box collectible empire.']
   ]},
-  { title: 'Homebrew & retro', c: '#ffd23f', repos: [
+  { title: 'Homebrew & retro', c: '#e0a800', repos: [
     ['cubexp', 'CubeXP', 'A Windows XP-style homebrew “OS” for the Nintendo GameCube, on real hardware or an emulator.'],
     ['pocketlife', 'PocketLife', 'Sims-style life sim homebrew for the Nintendo DS.'],
-    ['WiiDesk-Extended-Unofficial-', 'WiiDesk Extended', 'Unofficial extension of the WiiDesk browser desktop.'],
     ['retro-msn-chat', 'Retro MSN Chat', 'A modern-ish remake of MSN Messenger.'],
-    ['kpa-creator', 'KPA Creator', 'Makes .kpa files for the VTech product lineup.'],
+    ['kpa-creator', 'KPA Creator', 'Makes .kpa files for the VTech product lineup.']
   ]},
-  { title: 'Apps & tools', c: '#2b4bff', repos: [
+  { title: 'Apps & tools', c: '#1f3cff', repos: [
     ['scriptroom', 'Scriptroom', 'Invite-only screenplay writer: auto-formatting, scene outline, versions, PDF / Fountain / Final Draft export.'],
-    ['hivemind', 'Hivemind', 'Short-video social app with Reddit-style karma.'],
     ['Wisp-Web', 'Wisp Web', 'An alternate internet, written in Rust.'],
     ['latchkey', 'Latchkey', 'Latchkey for iOS.'],
-    ['GMod-Vault-Installer', 'GMod Vault Installer', 'Installs addons, maps, dupes and saves from GMod Vault.'],
+    ['GMod-Vault-Installer', 'GMod Vault Installer', 'Installs addons, maps, dupes and saves from GMod Vault.']
   ]}
 ];
-const ICONS = [
-  ['Scriptroom', 'https://scouted444.github.io/scriptroom/', 'Live', '#ff5a36', '<rect x="16" y="8" width="32" height="46" rx="4" fill="#fff"/><rect x="12" y="10" width="32" height="46" rx="4" fill="COL"/><circle cx="20" cy="20" r="2.6" fill="#ffd23f"/><circle cx="20" cy="46" r="2.6" fill="#ffd23f"/><rect x="26" y="26" width="13" height="3" rx="1.5" fill="#fff"/><rect x="28" y="32" width="9" height="2.5" rx="1.2" fill="#fff" opacity=".7"/>'],
-  ['Hivemind', 'https://scouted444.github.io/hivemind/', 'Paused', '#16b886', '<rect x="14" y="6" width="36" height="52" rx="9" fill="COL"/><path d="M28 24l12 8-12 8z" fill="#fff"/><rect x="24" y="50" width="16" height="3" rx="1.5" fill="#fff" opacity=".7"/>'],
-  ['WiiDesk', 'https://scouted444.github.io/WiiDesk-Extended-Unofficial-/', 'Live', '#8fa3b8', '<rect x="8" y="12" width="48" height="34" rx="6" fill="#fff" stroke="COL" stroke-width="3"/><circle cx="32" cy="29" r="8" fill="none" stroke="#3fb6ff" stroke-width="3"/><rect x="24" y="50" width="16" height="4" rx="2" fill="COL"/>'],
-  ['Wobbly Hours', GH + 'WobblyHours', 'Game', '#ff8a1f', '<circle cx="32" cy="36" r="20" fill="COL"/><circle cx="25" cy="32" r="4" fill="#fff"/><circle cx="39" cy="30" r="5" fill="#fff"/><circle cx="25" cy="32" r="1.8"/><circle cx="40" cy="31" r="2"/><path d="M24 44q8 5 16-1" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="26" y="8" width="12" height="8" rx="3" fill="#2b4bff"/>'],
-  ['CubeXP', GH + 'cubexp', 'GameCube', '#7b5cff', '<rect x="10" y="10" width="44" height="44" rx="10" fill="COL"/><path d="M20 22h11v11H20zM33 22h11v11H33zM20 35h11v11H20zM33 35h11v11H33z" fill="#fff" opacity=".95"/><path d="M20 22h11v11H20z" fill="#ff5a36"/><path d="M33 22h11v11H33z" fill="#3ccf7a"/><path d="M20 35h11v11H20z" fill="#3fb6ff"/><path d="M33 35h11v11H33z" fill="#ffd23f"/>'],
-  ['PocketLife', GH + 'pocketlife', 'DS', '#3ccf7a', '<rect x="14" y="6" width="36" height="25" rx="4" fill="#d7dbe6"/><rect x="14" y="33" width="36" height="25" rx="4" fill="#d7dbe6"/><rect x="18" y="10" width="28" height="17" rx="2" fill="COL"/><path d="M26 22l6-6 6 6v3H26z" fill="#fff"/><rect x="18" y="37" width="28" height="17" rx="2" fill="#2b4bff" opacity=".85"/>'],
-  ['Blind Box Wars', GH + 'blindboxwars', 'Unity', '#ff6fae', '<path d="M12 24l20-10 20 10v24L32 58 12 48z" fill="COL"/><path d="M12 24l20 10 20-10" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M32 34v24" stroke="#fff" stroke-width="2.5"/><text x="32" y="30" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="Archivo,sans-serif">?</text>'],
-  ['Motorworks', GH + 'motorworks', 'MC mod', '#c0392b', '<rect x="8" y="28" width="48" height="16" rx="4" fill="COL"/><path d="M18 28l6-10h16l6 10z" fill="COL"/><rect x="25" y="20" width="14" height="7" fill="#bfe6ff"/><rect x="14" y="40" width="10" height="10" fill="#222"/><rect x="40" y="40" width="10" height="10" fill="#222"/>']
-];
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('icons').innerHTML = ICONS.map(([n, u, s, col, svg]) =>
-  `<a class="ic" href="${u}"><svg viewBox="0 0 64 64" aria-hidden="true">${svg.replace(/COL/g, col)}</svg><span>${esc(n)}<small>${esc(s)}</small></span></a>`).join('');
-document.getElementById('liveList').innerHTML = LIVE.map(l =>
-  `<a class="lc" href="${l.url}"><h3>${esc(l.name)}${l.tag ? `<span class="tag${l.off ? ' off' : ''}">${esc(l.tag)}</span>` : ''}</h3><p>${esc(l.text)}</p><span class="url">${esc(l.url.replace(/^https:\/\//, '').replace(/\/$/, ''))} →</span></a>`).join('');
 const LANGC = { JavaScript: '#f1e05a', HTML: '#e34c26', 'C#': '#178600', C: '#555555', GDScript: '#355570', Python: '#3572A5', Rust: '#dea584', Java: '#b07219', TeX: '#3D6117' };
 function renderGroups(info) {
   document.getElementById('groups').innerHTML = GROUPS.map(g => `<div class="grp" style="--c:${g.c}"><h3>${esc(g.title)}</h3><div class="repos">${g.repos.map(([slug, name, text]) => {
-    const r = info[slug.toLowerCase()] || {};
-    const bits = [];
+    const r = info[slug.toLowerCase()] || {}, bits = [];
     if (r.language) bits.push(`<span><i class="dot" style="--lc:${LANGC[r.language] || '#999'}"></i>${esc(r.language)}</span>`);
-    if (r.release) bits.push(`<span>Release ${esc(r.release)}</span>`);
-    if (r.pushed) bits.push(`<span>Updated ${esc(r.pushed)}</span>`);
-    return `<a class="rp" href="${GH + slug}"><b>${esc(name)}</b><p>${esc(text)}</p>${bits.length ? `<div class="meta">${bits.join('')}</div>` : ''}</a>`;
+    if (r.release) bits.push(`<span>⬇ ${esc(r.release)}</span>`);
+    if (r.pushed) bits.push(`<span>${esc(r.pushed)}</span>`);
+    return `<a class="rp" href="${GH + slug}"><div class="tb"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>${esc(slug.toLowerCase())}</span></div><div class="bd"><b>${esc(name)}</b><p>${esc(text)}</p>${bits.length ? `<div class="meta">${bits.join('')}</div>` : ''}</div></a>`;
   }).join('')}</div></div>`).join('');
 }
 renderGroups({});
-const ago = d => { const days = Math.floor((Date.now() - new Date(d)) / 864e5); if (days < 1) return 'today'; if (days < 2) return 'yesterday'; if (days < 30) return days + ' days ago'; const m = Math.floor(days / 30); return m < 12 ? m + (m > 1 ? ' months' : ' month') + ' ago' : Math.floor(m / 12) + 'y ago'; };
-fetch('https://api.github.com/users/Scouted444/repos?per_page=100').then(r => r.ok ? r.json() : []).then(async list => {
-  const info = {};
-  list.forEach(r => info[r.name.toLowerCase()] = { language: r.language, pushed: ago(r.pushed_at) });
+
+/* terminal */
+const TERM = [['wobbly-hours/','#ff8a1f',GH+'WobblyHours'],['blind-box-wars/','#ff6fae',GH+'blindboxwars'],['cubexp/','#a48bff',GH+'cubexp'],['pocketlife/','#2fd08a',GH+'pocketlife'],['scriptroom/','#ff5a36','https://scouted444.github.io/scriptroom/'],['wisp-web/','#2dd4bf',GH+'Wisp-Web'],['retro-msn-chat/','#3fb6ff',GH+'retro-msn-chat'],['latchkey/','#ffd23f','https://latchkey.pages.dev']];
+document.getElementById('term').innerHTML = `<span class="p">scouted444@desk</span>:~$ ls projects\n` + TERM.map(([n,c,u]) => `<a style="--k:${c}" href="${u}">${n}</a>`).join('  ') + `\n<span class="p">scouted444@desk</span>:~$ <span class="cur"></span>`;
+
+/* clock */
+const clock = document.getElementById('clock');
+const tick = () => { clock.textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); };
+tick(); setInterval(tick, 10000);
+
+/* typing line */
+const lines = ['I build games, homebrew OSes and web apps.', 'GameCube and DS homebrew, from scratch.', 'Multiplayer physics games in Godot.', 'Web apps that work on any device.'];
+const typed = document.getElementById('typed');
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let li = 0, ci = 0, del = false;
+  const step = () => {
+    const L = lines[li];
+    if (!del) { ci++; typed.textContent = L.slice(0, ci); if (ci === L.length) { del = true; return setTimeout(step, 2200); } }
+    else { ci--; typed.textContent = L.slice(0, ci); if (ci === 0) { del = false; li = (li + 1) % lines.length; } }
+    setTimeout(step, del ? 22 : 45);
+  };
+  typed.textContent = ''; setTimeout(step, 700);
+}
+
+/* draggable windows (wide screens only) */
+const wide = matchMedia('(min-width: 901px)');
+let z = 10;
+document.querySelectorAll('.desk .w').forEach(w => {
+  const bar = w.querySelector('.tb');
+  w.addEventListener('pointerdown', () => { w.style.zIndex = ++z; });
+  bar.addEventListener('pointerdown', e => {
+    if (!wide.matches) return;
+    e.preventDefault(); bar.setPointerCapture(e.pointerId);
+    const desk = document.getElementById('desk').getBoundingClientRect(), r = w.getBoundingClientRect();
+    const ox = e.clientX - r.left, oy = e.clientY - r.top;
+    const move = ev => {
+      const x = Math.max(-r.width + 80, Math.min(desk.width - 80, ev.clientX - desk.left - ox));
+      const y = Math.max(0, Math.min(desk.height - 110, ev.clientY - desk.top - oy));
+      w.style.left = x + 'px'; w.style.top = y + 'px'; w.style.right = 'auto';
+    };
+    const up = () => { bar.removeEventListener('pointermove', move); bar.removeEventListener('pointerup', up); };
+    bar.addEventListener('pointermove', move); bar.addEventListener('pointerup', up);
+  });
+});
+
+/* live GitHub data */
+const ago = d => { const days = Math.floor((Date.now() - new Date(d)) / 864e5); if (days < 1) return 'today'; if (days < 2) return 'yesterday'; if (days < 30) return days + 'd ago'; const m = Math.floor(days / 30); return m < 12 ? m + 'mo ago' : Math.floor(m / 12) + 'y ago'; };
+fetch('https://api.github.com/users/Scouted444/repos?per_page=100').then(r => r.ok ? r.json() : null).then(async list => {
+  if (!list) return;
+  const info = {}; let latest = 0;
+  list.forEach(r => { info[r.name.toLowerCase()] = { language: r.language, pushed: ago(r.pushed_at) }; latest = Math.max(latest, +new Date(r.pushed_at)); });
+  document.getElementById('sRepos').textContent = list.filter(r => !r.fork).length;
+  document.getElementById('sPush').innerHTML = `<small>${esc(ago(latest))}</small>`;
   renderGroups(info);
-  const withRel = ['WobblyHours', 'blindboxwars', 'cubexp', 'pocketlife'];
-  await Promise.all(withRel.map(n => fetch(`https://api.github.com/repos/Scouted444/${n}/releases/latest`).then(r => r.ok ? r.json() : null).then(j => { if (j && info[n.toLowerCase()]) info[n.toLowerCase()].release = j.tag_name; }).catch(() => {})));
+  const rel = ['WobblyHours', 'blindboxwars', 'cubexp', 'pocketlife', 'Wisp-Web', 'retro-msn-chat', 'kpa-creator', 'GMod-Vault-Installer'];
+  let n = 0;
+  await Promise.all(rel.map(name => fetch(`https://api.github.com/repos/Scouted444/${name}/releases/latest`).then(r => r.ok ? r.json() : null).then(j => { if (j && info[name.toLowerCase()]) { info[name.toLowerCase()].release = j.tag_name; n++; } }).catch(() => {})));
+  if (n) document.getElementById('sRel').textContent = n;
   renderGroups(info);
-}).catch(() => {});
+}).catch(() => { document.getElementById('sPush').innerHTML = '<small>—</small>'; });
 }
 </script>
 </body>
