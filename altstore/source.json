@@ -19,6 +19,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "1.0.20",
+          "buildVersion": "20",
+          "date": "2026-12-11T21:14:53Z",
+          "downloadURL": "https://github.com/Scouted444/DashDeck/releases/download/v1.0.20/DashDeck.ipa",
+          "size": 2584512,
+          "localizedDescription": "⬇️ Install\niPhone: download DashDeck.ipa and sideload it with Sideloadly or AltStore.\n\nMac: download DashDeck-mac.dmg, drag DashDeck to Applications. The first time, macOS will block it because it isn't notarized — go to System Settings → Privacy & Security and click Open Anyway.\n\nAndroid: download DashDeck-android.apk and open it on your phone (allow installing unknown apps). For Android Auto, turn on Android Auto → Developer settings → Unknown sources.\n\nWindows: run DashDeck-windows.msi, or unzip DashDeck-windows-portable.zip and run DashDeck.exe. If SmartScreen warns, click More info → Run anyway.\n\n- Clock, Weather and Spotify widgets show on the CarPlay Dashboard on iOS 26+\n- Spotify: Settings → Spotify in the app (setup guide)",
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "1.0",
           "buildVersion": "1",
           "date": "2026-12-11T20:50:25Z",
@@ -40,10 +49,10 @@
           "NSPhotoLibraryUsageDescription": "DashDeck shows your photos and videos in the Photos and Videos apps."
         }
       },
-      "version": "1.0",
-      "versionDate": "2026-12-11T20:50:25Z",
-      "downloadURL": "https://github.com/Scouted444/DashDeck/releases/download/v1.0.19/DashDeck.ipa",
-      "size": 2584506
+      "version": "1.0.20",
+      "versionDate": "2026-12-11T21:14:53Z",
+      "downloadURL": "https://github.com/Scouted444/DashDeck/releases/download/v1.0.20/DashDeck.ipa",
+      "size": 2584512
     }
   ],
   "featuredApps": [

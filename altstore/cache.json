@@ -188,6 +188,25 @@
   "size": 490172,
   "version": "1.0"
  },
+ "https://github.com/Scouted444/DashDeck/releases/download/v1.0.20/DashDeck.ipa#867285526#2584512": {
+  "buildVersion": "20",
+  "bundleIdentifier": "com.scouted444.dashdeck",
+  "entitlements": [
+   "com.apple.developer.carplay-audio",
+   "com.apple.security.application-groups"
+  ],
+  "iconFile": "com.scouted444.dashdeck.png",
+  "minOSVersion": "17.0",
+  "name": "DashDeck",
+  "privacy": {
+   "NSAppleMusicUsageDescription": "DashDeck plays songs and playlists from your music library.",
+   "NSLocationUsageDescription": "DashDeck uses your location for the map and local weather.",
+   "NSLocationWhenInUseUsageDescription": "DashDeck uses your location for the map, speedometer, compass and local weather.",
+   "NSPhotoLibraryUsageDescription": "DashDeck shows your photos and videos in the Photos and Videos apps."
+  },
+  "size": 2584512,
+  "version": "1.0.20"
+ },
  "https://github.com/Scouted444/DashDeck/releases/download/v1.0.3/DashDeck.ipa#858474033#804941": {
   "buildVersion": "1",
   "bundleIdentifier": "com.scouted444.dashdeck",
