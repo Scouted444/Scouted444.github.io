@@ -1,0 +1,23 @@
+{
+  "_help": "Your AltStore source. Add an app by adding an entry to 'apps' below, or just upload an .ipa into the altstore/ipas folder. See altstore/README.md.",
+  "source": {
+    "name": "Scouted444",
+    "identifier": "io.github.scouted444.source",
+    "subtitle": "Apps and builds by Scouted444",
+    "description": "Every iPhone app Scouted444 makes, kept up to date automatically from GitHub releases.",
+    "website": "https://scouted444.github.io/altstore/",
+    "tintColor": "#1F3CFF",
+    "iconURL": "https://scouted444.github.io/altstore/icons/source.png"
+  },
+  "keepVersions": 5,
+  "apps": [
+    {
+      "repo": "Scouted444/DashDeck",
+      "asset": "DashDeck.ipa",
+      "subtitle": "Your car's dashboard, on iPhone",
+      "description": "Glanceable tiles for clock, maps, music, Spotify, photos, speed, weather and compass, with 18 themes including retro Windows and Frutiger Aero. Clock, Weather and Spotify widgets also work on the CarPlay Dashboard (iOS 26+).",
+      "category": "utilities",
+      "tintColor": "#22E08A"
+    }
+  ]
+}

@@ -203,6 +203,7 @@ const ART = {
   wisp: () => `<circle cx="32" cy="32" r="22" fill="#14b8a6"/><path d="M10 32h44M32 10c-8 8-8 36 0 44M32 10c8 8 8 36 0 44" stroke="#fff" stroke-width="2.5" fill="none"/><circle cx="46" cy="18" r="5" fill="#ffd23f"/>`,
   msn: () => `<circle cx="24" cy="24" r="9" fill="#2fd08a"/><path d="M10 50c2-12 26-12 28 0z" fill="#2fd08a"/><circle cx="40" cy="22" r="9" fill="#3fb6ff"/><path d="M26 48c2-12 26-12 28 0z" fill="#3fb6ff"/>`,
   latchkey: () => `<rect x="14" y="28" width="36" height="28" rx="6" fill="#ffd23f"/><path d="M22 28v-6a10 10 0 0120 0v6" stroke="#fff" stroke-width="5" fill="none"/><circle cx="32" cy="40" r="4" fill="#7a5600"/><rect x="30.5" y="42" width="3" height="7" rx="1.5" fill="#7a5600"/>`,
+  altstore: () => `<rect x="10" y="10" width="44" height="44" rx="12" fill="#1f3cff"/><path d="M32 18l12 26h-7l-5-11-5 11h-7z" fill="#fff"/><circle cx="32" cy="48" r="3" fill="#ffd23f"/>`,
   github: () => `<circle cx="32" cy="32" r="22" fill="#0f1016"/><path d="M32 16a16 16 0 00-5 31c.8.1 1.1-.3 1.1-.8v-3c-4.5 1-5.4-2-5.4-2-.7-1.9-1.8-2.4-1.8-2.4-1.5-1 .1-1 .1-1 1.6.1 2.5 1.7 2.5 1.7 1.4 2.5 3.8 1.8 4.7 1.4.1-1.1.6-1.8 1-2.2-3.6-.4-7.3-1.8-7.3-8 0-1.7.6-3.2 1.7-4.3-.2-.4-.7-2.1.2-4.3 0 0 1.3-.4 4.4 1.7a15 15 0 018 0c3-2.1 4.4-1.7 4.4-1.7.9 2.2.3 3.9.2 4.3 1 1.1 1.6 2.6 1.6 4.3 0 6.2-3.7 7.6-7.3 8 .6.5 1.1 1.5 1.1 3v4.4c0 .5.3.9 1.1.8A16 16 0 0032 16z" fill="#fff"/>`
 };
 const svg = (a, extra='') => `<svg viewBox="0 0 64 64" aria-hidden="true"${extra}>${a}</svg>`;
@@ -216,13 +217,15 @@ const ICONS = [
   ['Wisp Web', GH + 'Wisp-Web', ART.wisp()],
   ['Retro MSN', GH + 'retro-msn-chat', ART.msn()],
   ['Latchkey', 'https://latchkey.pages.dev', ART.latchkey()],
+  ['AltStore', 'https://scouted444.github.io/altstore/', ART.altstore()],
   ['GitHub', 'https://github.com/Scouted444', ART.github()]
 ];
 document.getElementById('icons').innerHTML = ICONS.map(([n, u, a], i) => `<a class="ic" style="--i:${i}" href="${u}">${svg(a)}<span>${esc(n)}</span></a>`).join('');
 
 const LIVE = [
   { name: 'Scriptroom', url: 'https://scouted444.github.io/scriptroom/', text: 'Write screenplays on any device, formatted as you type. Sign up with an invite code.', tag: 'Invite-only', c: '#ff5a36', art: ART.scriptroom('#c8295f') },
-  { name: 'Latchkey', url: 'https://latchkey.pages.dev', text: 'Latchkey for iOS.', c: '#1f3cff', art: ART.latchkey() }
+  { name: 'Latchkey', url: 'https://latchkey.pages.dev', text: 'Latchkey for iOS.', c: '#1f3cff', art: ART.latchkey() },
+  { name: 'AltStore source', url: 'https://scouted444.github.io/altstore/', text: 'Install all my iPhone apps with AltStore or SideStore, with automatic updates.', tag: 'iPhone', c: '#1f3cff', art: ART.altstore() }
 ];
 document.getElementById('liveList').innerHTML = LIVE.map(l =>
   `<a class="lc" style="--c:${l.c}" href="${l.url}">${svg(l.art)}<div><h3>${esc(l.name)}${l.tag ? `<span class="tag">${esc(l.tag)}</span>` : ''}</h3><p>${esc(l.text)}</p><span class="u">${esc(l.url.replace(/^https:\/\//, '').replace(/\/$/, ''))} →</span></div></a>`).join('');

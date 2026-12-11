@@ -1,0 +1,35 @@
+name: Update AltStore source
+
+on:
+  push:
+    branches: [main]
+    paths: ["altstore/**", ".github/workflows/altstore.yml"]
+  schedule:
+    - cron: "17 */2 * * *"      # every 2 hours: picks up new GitHub releases
+  workflow_dispatch: {}          # "Run workflow" button in the Actions tab
+  repository_dispatch:
+    types: [altstore-update]     # lets other repos ping this after a release
+
+permissions:
+  contents: write
+
+concurrency:
+  group: altstore
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build source.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 altstore/build.py
+      - name: Commit changes
+        run: |
+          git add altstore
+          if git diff --cached --quiet; then echo "No changes."; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Update AltStore source"
+          git push

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scouted444 · AltStore source</title>
+<meta name="description" content="Install every Scouted444 iPhone app with AltStore or SideStore.">
+<meta name="theme-color" content="#1f3cff">
+<link rel="icon" href="icons/source.png">
+<link rel="apple-touch-icon" href="icons/source.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1f3cff;--tomato:#ff5a36;--sun:#ffd23f;--ink:#0f1016;--sub:#5b6072;--line:#e4e6ef;--bg:#f4f5fa}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+header{background:var(--blue);color:#fff;padding:56px 20px 84px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;inset:auto -10% -60px;height:120px;background:var(--bg);border-radius:50% 50% 0 0}
+.wrap{max-width:760px;margin:0 auto;position:relative;z-index:1}
+.top{display:flex;align-items:center;gap:16px}
+.top img{width:64px;height:64px;border-radius:16px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+h1{font:900 clamp(30px,6vw,46px)/1.05 Archivo,sans-serif;letter-spacing:-.02em}
+.lead{margin-top:14px;font-size:18px;opacity:.9;max-width:560px}
+.buttons{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 18px;border-radius:12px;font-weight:700;text-decoration:none;border:2px solid #fff;color:#fff;cursor:pointer;background:none;font-size:15px;font-family:inherit}
+.btn.solid{background:#fff;color:var(--blue)}
+.btn.sun{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.url{margin-top:16px;font:500 13px "JetBrains Mono",monospace;opacity:.85;word-break:break-all}
+main{padding:0 20px 60px}
+h2{font:900 22px Archivo,sans-serif;margin:8px 0 14px}
+.apps{display:grid;gap:14px}
+.app{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;grid-template-columns:64px 1fr;gap:16px}
+.app img{width:64px;height:64px;border-radius:15px;border:1px solid var(--line)}
+.app h3{font:800 19px Archivo,sans-serif}
+.meta{font:500 12px "JetBrains Mono",monospace;color:var(--sub);margin-top:2px}
+.app p{color:var(--sub);margin-top:8px;font-size:15px}
+.chip{display:inline-block;margin-top:10px;margin-right:8px;font-size:13px;font-weight:700;padding:6px 11px;border-radius:9px;background:var(--bg);text-decoration:none}
+.chip.dl{background:var(--blue);color:#fff}
+.steps{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin-top:28px}
+.steps ol{padding-left:20px}
+.steps li{margin:6px 0;color:var(--sub)}
+.steps b{color:var(--ink)}
+.empty{color:var(--sub)}
+footer{text-align:center;color:var(--sub);font-size:13px;padding:0 20px 40px}
+code{font:500 13px "JetBrains Mono",monospace;background:var(--bg);padding:2px 6px;border-radius:6px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><img src="icons/source.png" alt=""><h1>Scouted444<br>AltStore source</h1></div>
+  <p class="lead">Every iPhone app I make, in one place. Add this source once and AltStore or SideStore installs them and tells you when there's an update.</p>
+  <div class="buttons">
+    <a class="btn solid" id="addAlt" href="#">Add to AltStore</a>
+    <a class="btn sun" id="addSide" href="#">Add to SideStore</a>
+    <button class="btn" id="copy" type="button">Copy source URL</button>
+  </div>
+  <div class="url" id="url"></div>
+</div></header>
+
+<main><div class="wrap">
+  <h2>Apps</h2>
+  <div class="apps" id="apps"><p class="empty">Loading…</p></div>
+
+  <div class="steps">
+    <h2>How to add it</h2>
+    <ol>
+      <li>Open this page <b>on your iPhone</b> and tap <b>Add to AltStore</b> (or SideStore).</li>
+      <li>If the button doesn't open the app: in AltStore go to <b>Sources → +</b> and paste the source URL.</li>
+      <li>Tap an app in the source and hit <b>Free</b> / <b>Install</b>. Updates show up in the <b>My Apps</b> tab.</li>
+    </ol>
+  </div>
+</div></main>
+
+<footer>Updated automatically from GitHub releases · <a href="https://scouted444.github.io/">scouted444.github.io</a></footer>
+
+<script>
+const SOURCE = new URL('source.json', location.href).href.replace(/^http:/, 'https:');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('url').textContent = SOURCE;
+document.getElementById('addAlt').href = 'altstore://source?url=' + encodeURIComponent(SOURCE);
+document.getElementById('addSide').href = 'sidestore://source?url=' + encodeURIComponent(SOURCE);
+document.getElementById('copy').onclick = async e => {
+  try { await navigator.clipboard.writeText(SOURCE); e.target.textContent = 'Copied!'; }
+  catch { prompt('Source URL', SOURCE); }
+};
+fetch('source.json', {cache: 'no-store'}).then(r => r.json()).then(src => {
+  const list = document.getElementById('apps');
+  if (!src.apps.length) { list.innerHTML = '<p class="empty">No apps yet.</p>'; return; }
+  list.innerHTML = src.apps.map(a => {
+    const v = a.versions[0];
+    const mb = (v.size / 1048576).toFixed(1);
+    return `<div class="app"><img src="${esc(a.iconURL)}" alt="">
+      <div><h3>${esc(a.name)}</h3>
+      <div class="meta">v${esc(v.version)} (${esc(v.buildVersion)}) · ${mb} MB · ${esc(v.date.slice(0, 10))}${v.minOSVersion ? ' · iOS ' + esc(v.minOSVersion) + '+' : ''}</div>
+      <p>${esc(a.localizedDescription)}</p>
+      <a class="chip dl" href="${esc(v.downloadURL)}">Download .ipa</a></div></div>`;
+  }).join('');
+}).catch(() => { document.getElementById('apps').innerHTML = '<p class="empty">Couldn\'t load the app list.</p>'; });
+</script>
+</body>
+</html>
