@@ -3,100 +3,471 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Scouted444 · AltStore source</title>
-<meta name="description" content="Install every Scouted444 iPhone app with AltStore or SideStore.">
-<meta name="theme-color" content="#1f3cff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Scouted444 Store</title>
+<meta name="description" content="An AltStore / SideStore source. Install iPhone apps and get updates automatically.">
+<meta name="theme-color" content="#6d84a2">
 <link rel="icon" href="icons/source.png">
 <link rel="apple-touch-icon" href="icons/source.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{--blue:#1f3cff;--tomato:#ff5a36;--sun:#ffd23f;--ink:#0f1016;--sub:#5b6072;--line:#e4e6ef;--bg:#f4f5fa}
-*{box-sizing:border-box;margin:0}
-body{font:16px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
-a{color:inherit}
-header{background:var(--blue);color:#fff;padding:56px 20px 84px;position:relative;overflow:hidden}
-header:after{content:"";position:absolute;inset:auto -10% -60px;height:120px;background:var(--bg);border-radius:50% 50% 0 0}
-.wrap{max-width:760px;margin:0 auto;position:relative;z-index:1}
-.top{display:flex;align-items:center;gap:16px}
-.top img{width:64px;height:64px;border-radius:16px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
-h1{font:900 clamp(30px,6vw,46px)/1.05 Archivo,sans-serif;letter-spacing:-.02em}
-.lead{margin-top:14px;font-size:18px;opacity:.9;max-width:560px}
-.buttons{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 18px;border-radius:12px;font-weight:700;text-decoration:none;border:2px solid #fff;color:#fff;cursor:pointer;background:none;font-size:15px;font-family:inherit}
-.btn.solid{background:#fff;color:var(--blue)}
-.btn.sun{background:var(--sun);border-color:var(--sun);color:var(--ink)}
-.url{margin-top:16px;font:500 13px "JetBrains Mono",monospace;opacity:.85;word-break:break-all}
-main{padding:0 20px 60px}
-h2{font:900 22px Archivo,sans-serif;margin:8px 0 14px}
-.apps{display:grid;gap:14px}
-.app{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;grid-template-columns:64px 1fr;gap:16px}
-.app img{width:64px;height:64px;border-radius:15px;border:1px solid var(--line)}
-.app h3{font:800 19px Archivo,sans-serif}
-.meta{font:500 12px "JetBrains Mono",monospace;color:var(--sub);margin-top:2px}
-.app p{color:var(--sub);margin-top:8px;font-size:15px}
-.chip{display:inline-block;margin-top:10px;margin-right:8px;font-size:13px;font-weight:700;padding:6px 11px;border-radius:9px;background:var(--bg);text-decoration:none}
-.chip.dl{background:var(--blue);color:#fff}
-.steps{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin-top:28px}
-.steps ol{padding-left:20px}
-.steps li{margin:6px 0;color:var(--sub)}
-.steps b{color:var(--ink)}
-.empty{color:var(--sub)}
-footer{text-align:center;color:var(--sub);font-size:13px;padding:0 20px 40px}
-code{font:500 13px "JetBrains Mono",monospace;background:var(--bg);padding:2px 6px;border-radius:6px}
+/*
+VOICE  a 2012 jailbroken iPhone: glossy, pinstriped, a little nerdy
+IDEA   the source page IS a package manager: nav bar, grouped tables, black glossy tab bar
+COLOUR iOS 6 slate-blue chrome, pinstripe grey canvas, white cells, link blue #385487
+TYPE   Helvetica Neue bold labels, embossed headers
+*/
+:root{--link:#385487;--sub:#7f7f7f;--sep:#e0e0e0;--cellb:#ababab;--hdr:#4c566c}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font:15px/1.35 "Helvetica Neue",Helvetica,Arial,sans-serif;color:#000;
+  background:#c5ccd4 repeating-linear-gradient(90deg,#c5ccd4 0 5px,#cbd2d8 5px 7px);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+
+/* nav bar */
+.nav{position:sticky;top:0;z-index:5;height:calc(46px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);
+  background:linear-gradient(#b0bccd,#889bb3 50%,#8195af 50%,#6d84a2);border-bottom:1px solid #2d3642;
+  box-shadow:inset 0 1px 0 #cdd5df;display:flex;align-items:center;justify-content:center}
+.nav h1{font-size:20px;font-weight:700;color:#fff;text-shadow:0 -1px 0 rgba(0,0,0,.45);max-width:56%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bb{position:absolute;bottom:7px;height:31px;padding:0 10px;display:flex;align-items:center;font-size:12px;font-weight:700;color:#fff;
+  text-shadow:0 -1px 0 rgba(0,0,0,.45);border:1px solid #375073;border-radius:5px;cursor:pointer;
+  background:linear-gradient(#8ea4c1,#5877a2 50%,#476999 50%,#4a6c9b);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 1px 0 rgba(255,255,255,.3)}
+.bb.l{left:6px}.bb.r{right:6px}
+.bb.back{padding-left:16px;border-left:none;border-radius:0 5px 5px 0;margin-left:9px}
+.bb.back:before{content:"";position:absolute;left:-10px;top:3px;width:22px;height:22px;transform:rotate(45deg) skew(8deg,8deg);
+  border-left:1px solid #375073;border-bottom:1px solid #375073;border-radius:0 0 0 4px;
+  background:linear-gradient(135deg,#8ea4c1,#5877a2 50%,#476999 50%,#4a6c9b);z-index:-1}
+.bb.back{z-index:1}
+.bb.blue{border-color:#1c3f94;background:linear-gradient(#7aa1f5,#3b6fe0 50%,#2c60d7 50%,#3466dd)}
+.bb.red{border-color:#7b1714;background:linear-gradient(#e7827e,#c9302c 50%,#bd1f1b 50%,#c3261f)}
+
+/* page */
+main{padding:0 10px calc(70px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto}
+.page{display:none}.page.on{display:block}
+.gh{margin:20px 10px 7px;font-size:17px;font-weight:700;color:var(--hdr);text-shadow:0 1px 0 #fff}
+.gf{margin:7px 10px 0;font-size:14px;color:var(--hdr);text-shadow:0 1px 0 #fff;text-align:center}
+.group{background:#fff;border:1px solid var(--cellb);border-radius:10px;margin-top:10px;overflow:hidden;box-shadow:0 1px 0 rgba(255,255,255,.7)}
+.gh+.group{margin-top:0}
+.cell{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 10px;border-top:1px solid var(--sep);background:#fff;position:relative}
+.cell:first-child{border-top:none}
+a.cell:active,.cell.tap:active{background:linear-gradient(#058cf5,#015fe6);color:#fff}
+a.cell:active *,.cell.tap:active *{color:#fff!important}
+a.cell:after,.cell.tap:after{content:"";width:8px;height:8px;border-top:3px solid #888;border-right:3px solid #888;transform:rotate(45deg);margin:0 4px 0 auto;flex:none}
+.cell .t{font-weight:700;font-size:17px}
+.cell .v{margin-left:auto;color:var(--link);font-size:16px;text-align:right}
+.cell .s{font-size:13px;color:var(--sub);margin-top:1px}
+.cell .grow{flex:1;min-width:0}
+.cell .grow .t,.cell .grow .s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ic{width:29px;height:29px;border-radius:6px;flex:none;box-shadow:0 1px 2px rgba(0,0,0,.35)}
+.ic.big{width:57px;height:57px;border-radius:11px}
+.ic.huge{width:72px;height:72px;border-radius:14px}
+.text{padding:12px;font-size:15px;line-height:1.45;white-space:pre-wrap}
+.text.sm{font-size:13px;color:#333}
+
+/* welcome box (home) */
+.welcome{margin-top:12px;border-radius:10px;border:1px solid #6e5a3d;overflow:hidden;
+  background:linear-gradient(#fdf8ee,#efe3c6);box-shadow:0 1px 0 rgba(255,255,255,.7)}
+.welcome .hd{display:flex;align-items:center;gap:12px;padding:14px}
+.welcome h2{font-size:22px;font-weight:700;color:#3b2a14;text-shadow:0 1px 0 #fff}
+.welcome p{font-size:14px;color:#5a4526}
+.btnrow{display:flex;gap:8px;padding:0 14px 14px;flex-wrap:wrap}
+.gbtn{flex:1;min-width:130px;height:40px;border-radius:8px;border:1px solid #2a4f9c;color:#fff;font-weight:700;font-size:15px;cursor:pointer;
+  text-shadow:0 -1px 0 rgba(0,0,0,.4);background:linear-gradient(#7aa1f5,#3b6fe0 50%,#2c60d7 50%,#3466dd);box-shadow:inset 0 1px 0 rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center}
+.gbtn.gray{border-color:#8a8a8a;color:#222;text-shadow:0 1px 0 #fff;background:linear-gradient(#fff,#e6e6e6 50%,#d9d9d9 50%,#e9e9e9)}
+.gbtn.green{border-color:#2f6b12;background:linear-gradient(#8fd863,#4fae22 50%,#3c9d10 50%,#47a618)}
+.gbtn.red{border-color:#7b1714;background:linear-gradient(#e7827e,#c9302c 50%,#bd1f1b 50%,#c3261f)}
+
+/* featured strip */
+.feat{display:flex;gap:14px;overflow-x:auto;padding:12px;scrollbar-width:none}
+.feat a{flex:none;width:72px;text-align:center;font-size:12px;font-weight:700}
+.feat a span{display:block;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* package header */
+.pkg{display:flex;gap:12px;align-items:center;padding:12px}
+.pkg h2{font-size:20px}
+.pkg .s{font-size:13px;color:var(--sub)}
+.badge{display:inline-block;font-size:11px;font-weight:700;color:#fff;padding:1px 6px;border-radius:9px;background:#8f9cb0;margin-left:6px;vertical-align:2px}
+
+/* search */
+.search{margin:10px -10px 0;padding:8px 10px;background:linear-gradient(#cfd6de,#aab5c2);border-bottom:1px solid #8a96a6}
+.search input{width:100%;height:30px;border-radius:15px;border:1px solid #8a96a6;padding:0 12px 0 30px;font-size:15px;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.25);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='8' cy='8' r='5.5' fill='none' stroke='%23888' stroke-width='2.2'/%3E%3Cpath d='M12 12l5 5' stroke='%23888' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") 10px 50%/14px no-repeat}
+
+/* forms (manage) */
+.field{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;border-top:1px solid var(--sep)}
+.field:first-child{border-top:none}
+.field label{font-weight:700;width:96px;flex:none;font-size:15px}
+.field input,.field select,.field textarea{flex:1;min-width:0;border:none;outline:none;color:var(--link);font-size:15px;background:none;padding:6px 0}
+.field textarea{min-height:66px;resize:vertical}
+.seg{display:flex;margin:12px 0 0;border:1px solid #6d84a2;border-radius:6px;overflow:hidden}
+.seg button{flex:1;height:30px;border:none;border-left:1px solid #6d84a2;font-weight:700;font-size:13px;color:#4c566c;cursor:pointer;
+  background:linear-gradient(#fff,#e1e5ea 50%,#d6dbe1 50%,#e2e6eb);text-shadow:0 1px 0 #fff}
+.seg button:first-child{border-left:none}
+.seg button.on{color:#fff;text-shadow:0 -1px 0 rgba(0,0,0,.4);background:linear-gradient(#8ea4c1,#5877a2 50%,#476999 50%,#4a6c9b)}
+.status{margin:10px 10px 0;font-size:14px;color:var(--hdr);text-shadow:0 1px 0 #fff;text-align:center;min-height:20px}
+.status.err{color:#b2140f}
+.hidden{display:none!important}
+
+/* tab bar */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;height:calc(49px + env(safe-area-inset-bottom));padding:2px 2px env(safe-area-inset-bottom);
+  display:flex;justify-content:center;background:linear-gradient(#434343,#161616 50%,#000 50%,#0b0b0b);border-top:1px solid #000;box-shadow:inset 0 1px 0 #555}
+.tabs a{flex:1;max-width:120px;margin:2px;border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  font-size:10px;font-weight:700;color:#999}
+.tabs a svg{width:28px;height:28px;fill:#8e8e8e}
+.tabs a.on{background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.tabs a.on svg{fill:url(#tabglow)}
+.empty{padding:14px;color:var(--sub);text-align:center}
+.foot{margin:22px 10px 0;text-align:center;font-size:12px;color:var(--hdr);text-shadow:0 1px 0 #fff}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <div class="top"><img src="icons/source.png" alt=""><h1>Scouted444<br>AltStore source</h1></div>
-  <p class="lead">Every iPhone app I make, in one place. Add this source once and AltStore or SideStore installs them and tells you when there's an update.</p>
-  <div class="buttons">
-    <a class="btn solid" id="addAlt" href="#">Add to AltStore</a>
-    <a class="btn sun" id="addSide" href="#">Add to SideStore</a>
-    <button class="btn" id="copy" type="button">Copy source URL</button>
-  </div>
-  <div class="url" id="url"></div>
-</div></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="tabglow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7f1ff"/><stop offset=".5" stop-color="#3fb3ff"/><stop offset=".5" stop-color="#1a8cff"/><stop offset="1" stop-color="#2a9bff"/></linearGradient>
+</defs></svg>
 
-<main><div class="wrap">
-  <h2>Apps</h2>
-  <div class="apps" id="apps"><p class="empty">Loading…</p></div>
+<header class="nav"><span class="bb l back hidden" id="back">Back</span><h1 id="title">Scouted444 Store</h1><span class="bb r hidden" id="action"></span></header>
 
-  <div class="steps">
-    <h2>How to add it</h2>
-    <ol>
-      <li>Open this page <b>on your iPhone</b> and tap <b>Add to AltStore</b> (or SideStore).</li>
-      <li>If the button doesn't open the app: in AltStore go to <b>Sources → +</b> and paste the source URL.</li>
-      <li>Tap an app in the source and hit <b>Free</b> / <b>Install</b>. Updates show up in the <b>My Apps</b> tab.</li>
-    </ol>
-  </div>
-</div></main>
+<main>
+  <!-- HOME -->
+  <section class="page" id="p-home">
+    <div class="welcome">
+      <div class="hd"><img class="ic huge" src="icons/source.png" alt=""><div><h2 id="srcName">Scouted444 Store</h2><p id="srcSub">Apps for your iPhone</p></div></div>
+      <div class="btnrow">
+        <a class="gbtn" id="addAlt" href="#">Add to AltStore</a>
+        <a class="gbtn" id="addSide" href="#">Add to SideStore</a>
+      </div>
+      <div class="btnrow" style="margin-top:-6px"><button class="gbtn gray" id="copy" type="button">Copy Source URL</button></div>
+    </div>
+    <h3 class="gh">Featured</h3>
+    <div class="group"><div class="feat" id="featured"></div></div>
+    <h3 class="gh">Recently Updated</h3>
+    <div class="group" id="recent"></div>
+    <h3 class="gh">How to Install</h3>
+    <div class="group"><div class="text sm">1. Open this page on your iPhone and tap Add to AltStore (or SideStore).
+2. If nothing opens: in AltStore go to Sources → + and paste the source URL.
+3. Pick an app and tap Install. Updates appear in My Apps.</div></div>
+    <p class="foot" id="srcFoot"></p>
+  </section>
 
-<footer>Updated automatically from GitHub releases · <a href="https://scouted444.github.io/">scouted444.github.io</a></footer>
+  <!-- SECTIONS -->
+  <section class="page" id="p-sections"><div class="group" style="margin-top:20px" id="sectionList"></div></section>
+  <section class="page" id="p-section"><div class="group" style="margin-top:20px" id="sectionApps"></div></section>
+
+  <!-- CHANGES -->
+  <section class="page" id="p-changes"><div id="changeList"></div></section>
+
+  <!-- SEARCH -->
+  <section class="page" id="p-search">
+    <div class="search"><input id="q" type="search" placeholder="Search" autocomplete="off" autocapitalize="off"></div>
+    <div class="group" style="margin-top:14px" id="results"></div>
+  </section>
+
+  <!-- APP DETAIL -->
+  <section class="page" id="p-app"><div id="appView"></div></section>
+
+  <!-- MANAGE -->
+  <section class="page" id="p-manage">
+    <div id="signedOut">
+      <h3 class="gh">Owner Sign-In</h3>
+      <div class="group">
+        <div class="field"><label>Token</label><input id="tok" type="password" placeholder="github_pat_…" autocomplete="off"></div>
+      </div>
+      <p class="gf">Only the owner of this store can add apps. Use a GitHub fine-grained token with <b>Contents: Read and write</b> on Scouted444.github.io only. It's saved on this device only.</p>
+      <div class="btnrow" style="padding:14px 0"><button class="gbtn" id="signin" type="button">Sign In</button>
+        <a class="gbtn gray" target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new">Create Token</a></div>
+    </div>
+
+    <div id="signedIn" class="hidden">
+      <div class="seg" id="addMode"><button class="on" data-m="file">Upload .ipa</button><button data-m="repo">GitHub Repo</button><button data-m="url">.ipa Link</button></div>
+      <h3 class="gh">Add an App</h3>
+      <div class="group">
+        <div class="field" data-for="file"><label>File</label><input id="f-file" type="file" accept=".ipa"></div>
+        <div class="field hidden" data-for="repo"><label>Repo</label><input id="f-repo" placeholder="owner/name" autocapitalize="off"></div>
+        <div class="field hidden" data-for="url"><label>Link</label><input id="f-url" type="url" placeholder="https://…/App.ipa" autocapitalize="off"></div>
+        <div class="field"><label>Name</label><input id="f-name" placeholder="From the .ipa"></div>
+        <div class="field"><label>Developer</label><input id="f-dev" placeholder="Scouted444"></div>
+        <div class="field"><label>Subtitle</label><input id="f-sub" placeholder="One-line pitch"></div>
+        <div class="field"><label>Section</label><select id="f-cat"></select></div>
+        <div class="field"><label>Color</label><input id="f-tint" type="color" value="#385487" style="flex:none;width:44px;height:28px;padding:0"></div>
+        <div class="field"><label>About</label><textarea id="f-desc" placeholder="Description shown in AltStore"></textarea></div>
+      </div>
+      <div class="btnrow" style="padding:14px 0 0"><button class="gbtn green" id="addBtn" type="button">Add to Store</button></div>
+      <p class="status" id="status"></p>
+
+      <h3 class="gh">Apps in apps.json</h3>
+      <div class="group" id="manageList"></div>
+      <h3 class="gh">Uploaded .ipa Files</h3>
+      <div class="group" id="fileList"></div>
+      <p class="gf">The store rebuilds about a minute after each change. Pull to refresh after that.</p>
+      <div class="btnrow" style="padding:14px 0"><button class="gbtn gray" id="signout" type="button">Sign Out</button></div>
+    </div>
+  </section>
+</main>
+
+<nav class="tabs" id="tabs">
+  <a href="#/" data-tab="home"><svg viewBox="0 0 28 28"><path d="M14 3l3.2 6.6 7.3 1-5.3 5.1 1.3 7.2L14 19.5l-6.5 3.4 1.3-7.2-5.3-5.1 7.3-1z"/></svg>Store</a>
+  <a href="#/sections" data-tab="sections"><svg viewBox="0 0 28 28"><path d="M3 7.5A1.5 1.5 0 014.5 6H11l2 2.5h10.5A1.5 1.5 0 0125 10v11.5a1.5 1.5 0 01-1.5 1.5h-19A1.5 1.5 0 013 21.5z"/></svg>Sections</a>
+  <a href="#/changes" data-tab="changes"><svg viewBox="0 0 28 28"><path d="M14 3a11 11 0 110 22 11 11 0 010-22zm-1.5 5v7.2l5.6 3.4 1.2-2-4.3-2.6V8z"/></svg>Changes</a>
+  <a href="#/manage" data-tab="manage"><svg viewBox="0 0 28 28"><path d="M12 3h4l.6 3.1 2.2.9 2.6-1.8 2.8 2.8-1.8 2.6.9 2.2L26 12v4l-3.1.6-.9 2.2 1.8 2.6-2.8 2.8-2.6-1.8-2.2.9L16 26h-4l-.6-3.1-2.2-.9-2.6 1.8-2.8-2.8 1.8-2.6-.9-2.2L2 16v-4l3.1-.6.9-2.2-1.8-2.6 2.8-2.8 2.6 1.8 2.2-.9zm2 7a4 4 0 100 8 4 4 0 000-8z"/></svg>Manage</a>
+  <a href="#/search" data-tab="search"><svg viewBox="0 0 28 28"><path d="M11.5 3a8.5 8.5 0 016.8 13.6l6.2 6.2-2 2-6.2-6.2A8.5 8.5 0 1111.5 3zm0 3a5.5 5.5 0 100 11 5.5 5.5 0 000-11z"/></svg>Search</a>
+</nav>
 
 <script>
+const REPO = 'Scouted444/Scouted444.github.io';
+const BRANCH = 'main';
 const SOURCE = new URL('source.json', location.href).href.replace(/^http:/, 'https:');
+const SECTIONS = {utilities:'Utilities', games:'Games', entertainment:'Entertainment', 'photo-video':'Photo & Video', social:'Social', lifestyle:'Lifestyle', developer:'Developer', other:'Other'};
+const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('url').textContent = SOURCE;
-document.getElementById('addAlt').href = 'altstore://source?url=' + encodeURIComponent(SOURCE);
-document.getElementById('addSide').href = 'sidestore://source?url=' + encodeURIComponent(SOURCE);
-document.getElementById('copy').onclick = async e => {
-  try { await navigator.clipboard.writeText(SOURCE); e.target.textContent = 'Copied!'; }
-  catch { prompt('Source URL', SOURCE); }
+const mb = n => (n / 1048576).toFixed(1) + ' MB';
+const day = d => new Date(d).toLocaleDateString(undefined, {year:'numeric', month:'short', day:'numeric'});
+let SRC = {apps: []};
+
+// ------------------------------------------------------------ store pages
+$('addAlt').href = 'altstore://source?url=' + encodeURIComponent(SOURCE);
+$('addSide').href = 'sidestore://source?url=' + encodeURIComponent(SOURCE);
+$('copy').onclick = async e => { try { await navigator.clipboard.writeText(SOURCE); e.target.textContent = 'Copied!'; } catch { prompt('Source URL', SOURCE); } };
+
+const appCell = (a, extra = '') => `<a class="cell" href="#/app/${encodeURIComponent(a.bundleIdentifier)}"><img class="ic" src="${esc(a.iconURL)}" alt="">
+  <div class="grow"><div class="t">${esc(a.name)}</div><div class="s">${esc(extra || a.subtitle || a.developerName)}</div></div></a>`;
+const listOrEmpty = (html, msg) => html || `<div class="empty">${msg}</div>`;
+
+function renderStore() {
+  const apps = SRC.apps;
+  $('srcName').textContent = SRC.name || 'Store';
+  $('srcSub').textContent = SRC.subtitle || '';
+  $('srcFoot').textContent = `${apps.length} app${apps.length === 1 ? '' : 's'}` + (SRC.generated ? ` · refreshed ${day(SRC.generated)}` : '');
+  $('featured').innerHTML = apps.length ? apps.map(a => `<a href="#/app/${encodeURIComponent(a.bundleIdentifier)}"><img class="ic huge" src="${esc(a.iconURL)}" alt=""><span>${esc(a.name)}</span></a>`).join('') : '<div class="empty" style="width:100%">No apps yet. Add some in Manage.</div>';
+  const recent = [...apps].sort((x, y) => y.versions[0].date.localeCompare(x.versions[0].date)).slice(0, 6);
+  $('recent').innerHTML = listOrEmpty(recent.map(a => appCell(a, `${a.versions[0].version} · ${day(a.versions[0].date)}`)).join(''), 'Nothing yet.');
+
+  const counts = {};
+  apps.forEach(a => counts[a.category || 'other'] = (counts[a.category || 'other'] || 0) + 1);
+  $('sectionList').innerHTML = `<a class="cell" href="#/section/all"><div class="t">All Apps</div><span class="v">${apps.length}</span></a>` +
+    Object.keys(SECTIONS).filter(k => counts[k]).map(k => `<a class="cell" href="#/section/${k}"><div class="t">${SECTIONS[k]}</div><span class="v">${counts[k]}</span></a>`).join('');
+
+  const changes = apps.flatMap(a => a.versions.map(v => ({a, v}))).sort((x, y) => y.v.date.localeCompare(x.v.date));
+  const byDay = {};
+  changes.forEach(c => (byDay[day(c.v.date)] ||= []).push(c));
+  $('changeList').innerHTML = Object.keys(byDay).length ? Object.entries(byDay).map(([d, cs]) =>
+    `<h3 class="gh">${esc(d)}</h3><div class="group">${cs.map(c => appCell(c.a, 'Version ' + c.v.version + ' (' + c.v.buildVersion + ')')).join('')}</div>`).join('')
+    : '<div class="group" style="margin-top:20px"><div class="empty">No changes yet.</div></div>';
+  search();
+}
+
+function search() {
+  const q = $('q').value.trim().toLowerCase();
+  const hits = SRC.apps.filter(a => !q || [a.name, a.subtitle, a.developerName, a.localizedDescription, a.bundleIdentifier].join(' ').toLowerCase().includes(q));
+  $('results').innerHTML = listOrEmpty(hits.map(a => appCell(a)).join(''), q ? 'No results.' : 'Type to search.');
+}
+$('q').oninput = search;
+
+function renderApp(bid) {
+  const a = SRC.apps.find(x => x.bundleIdentifier === bid);
+  if (!a) { $('appView').innerHTML = '<div class="group" style="margin-top:20px"><div class="empty">App not found.</div></div>'; return null; }
+  const v = a.versions[0];
+  const perms = Object.entries(a.appPermissions?.privacy || {});
+  $('appView').innerHTML = `
+    <div class="group" style="margin-top:20px"><div class="pkg"><img class="ic big" src="${esc(a.iconURL)}" alt="">
+      <div><h2>${esc(a.name)}<span class="badge">${esc(SECTIONS[a.category] || 'Other')}</span></h2><div class="s">${esc(a.developerName)}</div><div class="s">${esc(a.subtitle || '')}</div></div></div></div>
+    <div class="btnrow" style="padding:12px 0 0">
+      <a class="gbtn" href="altstore://install?url=${encodeURIComponent(v.downloadURL)}">Install with AltStore</a>
+      <a class="gbtn" href="sidestore://install?url=${encodeURIComponent(v.downloadURL)}">Install with SideStore</a></div>
+    <div class="group"><div class="text">${esc(a.localizedDescription)}</div></div>
+    <h3 class="gh">Details</h3>
+    <div class="group">
+      <div class="cell"><div class="t">Version</div><span class="v">${esc(v.version)} (${esc(v.buildVersion)})</span></div>
+      <div class="cell"><div class="t">Size</div><span class="v">${mb(v.size)}</span></div>
+      <div class="cell"><div class="t">Updated</div><span class="v">${day(v.date)}</span></div>
+      ${v.minOSVersion ? `<div class="cell"><div class="t">Requires</div><span class="v">iOS ${esc(v.minOSVersion)}+</span></div>` : ''}
+      <div class="cell"><div class="t">Identifier</div><span class="v" style="font-size:13px">${esc(a.bundleIdentifier)}</span></div>
+      <a class="cell" href="${esc(v.downloadURL)}"><div class="t">Download .ipa</div></a>
+    </div>
+    ${v.localizedDescription ? `<h3 class="gh">What's New</h3><div class="group"><div class="text sm">${esc(v.localizedDescription)}</div></div>` : ''}
+    ${perms.length ? `<h3 class="gh">Permissions</h3><div class="group">${perms.map(([k, t]) => `<div class="cell"><div class="grow"><div class="t" style="font-size:15px">${esc(k.replace(/^NS|UsageDescription$/g, '').replace(/([a-z])([A-Z])/g, '$1 $2'))}</div><div class="s" style="white-space:normal">${esc(t)}</div></div></div>`).join('')}</div>` : ''}
+    ${a.versions.length > 1 ? `<h3 class="gh">Older Versions</h3><div class="group">${a.versions.slice(1).map(o => `<a class="cell" href="${esc(o.downloadURL)}"><div class="grow"><div class="t" style="font-size:15px">${esc(o.version)} (${esc(o.buildVersion)})</div><div class="s">${day(o.date)} · ${mb(o.size)}</div></div></a>`).join('')}</div>` : ''}`;
+  return a;
+}
+
+// ------------------------------------------------------------ router
+function route() {
+  const h = location.hash.replace(/^#\/?/, '');
+  const [page, arg] = [h.split('/')[0] || 'home', decodeURIComponent(h.split('/').slice(1).join('/'))];
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('on'));
+  let title = SRC.name || 'Store', back = null, tab = page;
+  const action = $('action'); action.className = 'bb r hidden';
+  if (page === 'section') {
+    const apps = SRC.apps.filter(a => arg === 'all' || (a.category || 'other') === arg);
+    $('sectionApps').innerHTML = listOrEmpty(apps.map(a => appCell(a)).join(''), 'No apps here yet.');
+    title = arg === 'all' ? 'All Apps' : (SECTIONS[arg] || 'Section'); back = '#/sections'; tab = 'sections';
+    $('p-section').classList.add('on');
+  } else if (page === 'app') {
+    const a = renderApp(arg);
+    title = a ? a.name : 'App'; back = 'javascript:history.back()'; tab = '';
+    if (a) { action.textContent = 'Install'; action.className = 'bb r blue'; action.onclick = () => location.href = 'altstore://install?url=' + encodeURIComponent(a.versions[0].downloadURL); }
+    $('p-app').classList.add('on');
+  } else {
+    const el = $('p-' + page) || $('p-home');
+    el.classList.add('on');
+    title = {home: SRC.name || 'Store', sections: 'Sections', changes: 'Changes', search: 'Search', manage: 'Manage'}[page] || title;
+    if (page === 'manage') loadManage();
+  }
+  $('title').textContent = title;
+  const b = $('back');
+  b.classList.toggle('hidden', !back);
+  b.onclick = () => back.startsWith('javascript') ? history.back() : (location.hash = back);
+  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
+  window.scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+
+fetch('source.json', {cache: 'no-store'}).then(r => r.json()).then(s => { SRC = s; renderStore(); route(); })
+  .catch(() => { renderStore(); route(); });
+renderStore(); route();
+
+// ------------------------------------------------------------ manage (owner only)
+const TOKEN_KEY = 'altstore.ghToken';
+let token = null;
+try { token = localStorage.getItem(TOKEN_KEY); } catch {}
+let mode = 'file';
+$('f-cat').innerHTML = Object.entries(SECTIONS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+
+async function gh(path, opts = {}) {
+  const r = await fetch('https://api.github.com/repos/' + REPO + path, {
+    ...opts, headers: {Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', ...(opts.headers || {})}});
+  if (!r.ok) {
+    let msg = r.status + ' ' + r.statusText;
+    try { msg = (await r.json()).message || msg; } catch {}
+    throw new Error(msg);
+  }
+  return r.status === 204 ? null : r.json();
+}
+const b64 = s => btoa(unescape(encodeURIComponent(s)));
+const unb64 = s => decodeURIComponent(escape(atob(s.replace(/\n/g, ''))));
+function bufToB64(buf) {
+  let s = ''; const bytes = new Uint8Array(buf);
+  for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+function status(msg, err) { $('status').textContent = msg; $('status').className = 'status' + (err ? ' err' : ''); }
+
+async function readAppsJson() {
+  const f = await gh(`/contents/altstore/apps.json?ref=${BRANCH}&t=${Date.now()}`);
+  return {sha: f.sha, cfg: JSON.parse(unb64(f.content))};
+}
+async function writeAppsJson(cfg, sha, message) {
+  await gh('/contents/altstore/apps.json', {method: 'PUT', body: JSON.stringify({
+    message, branch: BRANCH, sha, content: b64(JSON.stringify(cfg, null, 2) + '\n')})});
+}
+
+async function loadManage() {
+  $('signedOut').classList.toggle('hidden', !!token);
+  $('signedIn').classList.toggle('hidden', !token);
+  if (!token) return;
+  try {
+    const {cfg} = await readAppsJson();
+    $('manageList').innerHTML = listOrEmpty(cfg.apps.map((e, i) => {
+      const label = e.name || e.repo || e.file || e.url || e.bundleIdentifier;
+      const kind = e.repo ? 'Repo' : e.file ? 'Uploaded file' : e.url ? 'Link' : 'Details';
+      return `<div class="cell"><div class="grow"><div class="t" style="font-size:15px">${esc(label)}</div><div class="s">${kind}${e.category ? ' · ' + esc(SECTIONS[e.category] || e.category) : ''}</div></div>
+        <button class="bb red" style="position:static" data-del="${i}">Remove</button></div>`;
+    }).join(''), 'No entries.');
+    $('manageList').querySelectorAll('[data-del]').forEach(b => b.onclick = () => removeEntry(+b.dataset.del));
+    const files = await gh(`/contents/altstore/ipas?ref=${BRANCH}&t=${Date.now()}`).catch(() => []);
+    const ipas = files.filter(f => f.name.toLowerCase().endsWith('.ipa'));
+    $('fileList').innerHTML = listOrEmpty(ipas.map(f => `<div class="cell"><div class="grow"><div class="t" style="font-size:15px">${esc(f.name)}</div><div class="s">${mb(f.size)}</div></div>
+      <button class="bb red" style="position:static" data-file="${esc(f.name)}" data-sha="${f.sha}">Delete</button></div>`).join(''), 'No uploaded files.');
+    $('fileList').querySelectorAll('[data-file]').forEach(b => b.onclick = () => deleteFile(b.dataset.file, b.dataset.sha));
+    status('');
+  } catch (e) { status('Couldn\'t load: ' + e.message, true); }
+}
+
+$('signin').onclick = async () => {
+  token = $('tok').value.trim();
+  if (!token) return;
+  try { await gh(''); try { localStorage.setItem(TOKEN_KEY, token); } catch {} loadManage(); }
+  catch (e) { token = null; alert('That token didn\'t work: ' + e.message); }
 };
-fetch('source.json', {cache: 'no-store'}).then(r => r.json()).then(src => {
-  const list = document.getElementById('apps');
-  if (!src.apps.length) { list.innerHTML = '<p class="empty">No apps yet.</p>'; return; }
-  list.innerHTML = src.apps.map(a => {
-    const v = a.versions[0];
-    const mb = (v.size / 1048576).toFixed(1);
-    return `<div class="app"><img src="${esc(a.iconURL)}" alt="">
-      <div><h3>${esc(a.name)}</h3>
-      <div class="meta">v${esc(v.version)} (${esc(v.buildVersion)}) · ${mb} MB · ${esc(v.date.slice(0, 10))}${v.minOSVersion ? ' · iOS ' + esc(v.minOSVersion) + '+' : ''}</div>
-      <p>${esc(a.localizedDescription)}</p>
-      <a class="chip dl" href="${esc(v.downloadURL)}">Download .ipa</a></div></div>`;
-  }).join('');
-}).catch(() => { document.getElementById('apps').innerHTML = '<p class="empty">Couldn\'t load the app list.</p>'; });
+$('signout').onclick = () => { try { localStorage.removeItem(TOKEN_KEY); } catch {} token = null; loadManage(); };
+
+$('addMode').onclick = e => {
+  const m = e.target.dataset.m; if (!m) return;
+  mode = m;
+  $('addMode').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
+  document.querySelectorAll('[data-for]').forEach(f => f.classList.toggle('hidden', f.dataset.for !== m));
+};
+
+function details() {
+  const d = {};
+  const put = (k, v) => { v = v.trim(); if (v) d[k] = v; };
+  put('name', $('f-name').value); put('developerName', $('f-dev').value); put('subtitle', $('f-sub').value); put('description', $('f-desc').value);
+  d.category = $('f-cat').value;
+  if ($('f-tint').value.toLowerCase() !== '#385487') d.tintColor = $('f-tint').value.toUpperCase();
+  return d;
+}
+
+$('addBtn').onclick = async () => {
+  const btn = $('addBtn');
+  btn.disabled = true;
+  try {
+    const entry = details();
+    if (mode === 'file') {
+      const file = $('f-file').files[0];
+      if (!file) throw new Error('Choose an .ipa first.');
+      if (file.size > 95 * 1048576) throw new Error('That file is over 95 MB. Put it in a GitHub release and add the repo instead.');
+      const name = file.name.replace(/[^A-Za-z0-9._ -]/g, '_');
+      status(`Uploading ${name} (${mb(file.size)})…`);
+      let sha;
+      try { sha = (await gh(`/contents/altstore/ipas/${encodeURIComponent(name)}?ref=${BRANCH}`)).sha; } catch {}
+      await gh(`/contents/altstore/ipas/${encodeURIComponent(name)}`, {method: 'PUT', body: JSON.stringify({
+        message: 'Upload ' + name, branch: BRANCH, ...(sha ? {sha} : {}), content: bufToB64(await file.arrayBuffer())})});
+      entry.file = name;
+    } else if (mode === 'repo') {
+      const repo = $('f-repo').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\/$/, '');
+      if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) throw new Error('Repo should look like owner/name.');
+      entry.repo = repo;
+    } else {
+      const url = $('f-url').value.trim();
+      if (!/^https:\/\/.+/.test(url)) throw new Error('Paste an https:// link to an .ipa.');
+      entry.url = url;
+    }
+    status('Saving…');
+    const {sha, cfg} = await readAppsJson();
+    const key = entry.file ? 'file' : entry.repo ? 'repo' : 'url';
+    const i = cfg.apps.findIndex(e => e[key] === entry[key]);
+    if (i >= 0) cfg.apps[i] = {...cfg.apps[i], ...entry}; else cfg.apps.push(entry);
+    await writeAppsJson(cfg, sha, 'Add ' + (entry.name || entry[key]) + ' to the store');
+    status('Added! The store updates in about a minute.');
+    ['f-file', 'f-repo', 'f-url', 'f-name', 'f-dev', 'f-sub', 'f-desc'].forEach(id => $(id).value = '');
+    loadManage();
+  } catch (e) { status(e.message, true); }
+  btn.disabled = false;
+};
+
+async function removeEntry(i) {
+  try {
+    const {sha, cfg} = await readAppsJson();
+    const e = cfg.apps[i];
+    if (!confirm('Remove ' + (e.name || e.repo || e.file || e.url) + ' from the store?')) return;
+    cfg.apps.splice(i, 1);
+    await writeAppsJson(cfg, sha, 'Remove ' + (e.name || e.repo || e.file || e.url) + ' from the store');
+    if (e.file) {
+      const f = await gh(`/contents/altstore/ipas/${encodeURIComponent(e.file)}?ref=${BRANCH}`).catch(() => null);
+      if (f) await gh(`/contents/altstore/ipas/${encodeURIComponent(e.file)}`, {method: 'DELETE', body: JSON.stringify({message: 'Delete ' + e.file, branch: BRANCH, sha: f.sha})});
+    }
+    status('Removed. The store updates in about a minute.');
+    loadManage();
+  } catch (err) { status(err.message, true); }
+}
+async function deleteFile(name, sha) {
+  if (!confirm('Delete ' + name + '? It leaves the store too.')) return;
+  try {
+    await gh(`/contents/altstore/ipas/${encodeURIComponent(name)}`, {method: 'DELETE', body: JSON.stringify({message: 'Delete ' + name, branch: BRANCH, sha})});
+    status('Deleted. The store updates in about a minute.');
+    loadManage();
+  } catch (e) { status(e.message, true); }
+}
 </script>
 </body>
 </html>

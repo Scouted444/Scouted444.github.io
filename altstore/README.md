@@ -7,7 +7,9 @@
 
 ## Adding an app
 
-Pick whichever is easiest:
+**From your phone or browser:** open https://scouted444.github.io/altstore/#/manage, sign in once with a GitHub fine-grained token (only this repo, *Contents: Read and write*), then upload an `.ipa`, add a GitHub repo, or paste an `.ipa` link. You can remove apps there too.
+
+Or do it by hand:
 
 **1. Upload the .ipa (easiest).** On GitHub, open the `altstore/ipas` folder, click **Add file → Upload files**, drop in the `.ipa` and commit. It shows up in the source a minute later. (GitHub allows files up to 100 MB here.)
 

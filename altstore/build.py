@@ -290,7 +290,8 @@ def main():
                 meta["date"] = datetime.datetime.fromtimestamp(os.path.getmtime(path), datetime.timezone.utc).date().isoformat()
                 cache[key] = meta
             meta = cache[key]
-            extra = next((a for a in cfg.get("apps", []) if a.get("bundleIdentifier") == meta["bundleIdentifier"]), {})
+            extra = next((a for a in cfg.get("apps", []) if a.get("file") == fn), None) \
+                or next((a for a in cfg.get("apps", []) if a.get("bundleIdentifier") == meta["bundleIdentifier"]), {})
             url = f"{SITE}/ipas/{urllib.request.quote(fn)}"
             add(extra, meta, version_entry(meta, url, meta.get("date", datetime.date.today().isoformat()), None))
         except Exception as e:
@@ -307,6 +308,7 @@ def main():
     src["apps"] = sorted(apps.values(), key=lambda a: a["name"].lower())
     src["featuredApps"] = [a["bundleIdentifier"] for a in src["apps"]][:5]
     src["news"] = cfg.get("news", [])
+    src["generated"] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
 
     json.dump(src, open(os.path.join(ROOT, "source.json"), "w"), indent=2, ensure_ascii=False)
     json.dump(cache, open(CACHE_PATH, "w"), indent=1, sort_keys=True)

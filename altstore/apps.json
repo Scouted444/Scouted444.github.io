@@ -1,10 +1,10 @@
 {
-  "_help": "Your AltStore source. Add an app by adding an entry to 'apps' below, or just upload an .ipa into the altstore/ipas folder. See altstore/README.md.",
+  "_help": "Your store. Easiest: open https://scouted444.github.io/altstore/#/manage and add apps there. Or edit this file / upload .ipa files to altstore/ipas. See altstore/README.md.",
   "source": {
-    "name": "Scouted444",
+    "name": "Scouted444 Store",
     "identifier": "io.github.scouted444.source",
-    "subtitle": "Apps and builds by Scouted444",
-    "description": "Every iPhone app Scouted444 makes, kept up to date automatically from GitHub releases.",
+    "subtitle": "Apps for your iPhone",
+    "description": "An AltStore / SideStore source with apps from Scouted444 and friends. Updates arrive automatically.",
     "website": "https://scouted444.github.io/altstore/",
     "tintColor": "#1F3CFF",
     "iconURL": "https://scouted444.github.io/altstore/icons/source.png"

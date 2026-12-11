@@ -1,8 +1,8 @@
 {
-  "name": "Scouted444",
+  "name": "Scouted444 Store",
   "identifier": "io.github.scouted444.source",
-  "subtitle": "Apps and builds by Scouted444",
-  "description": "Every iPhone app Scouted444 makes, kept up to date automatically from GitHub releases.",
+  "subtitle": "Apps for your iPhone",
+  "description": "An AltStore / SideStore source with apps from Scouted444 and friends. Updates arrive automatically.",
   "website": "https://scouted444.github.io/altstore/",
   "tintColor": "#1F3CFF",
   "iconURL": "https://scouted444.github.io/altstore/icons/source.png",
@@ -58,5 +58,6 @@
   "featuredApps": [
     "com.scouted444.dashdeck"
   ],
-  "news": []
+  "news": [],
+  "generated": "2026-12-11T21:21:49+00:00"
 }
