@@ -298,7 +298,6 @@ function gicon(c1, c2, glyph) {
 }
 const W = 'fill="#fff"', S = 'stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round"';
 const G = {
-  logo: `<rect x="16" y="16" width="14" height="14" rx="4" fill="#fff"/><rect x="34" y="16" width="14" height="14" rx="4" fill="#ff6a3d"/><rect x="16" y="34" width="14" height="14" rx="4" fill="#ffd23f"/><rect x="34" y="34" width="14" height="14" rx="4" fill="#5fe08a"/>`,
   scriptroom: `<rect x="20" y="14" width="25" height="35" rx="3" ${W}/><circle cx="25" cy="21" r="2.2" fill="#e0a800"/><circle cx="25" cy="42" r="2.2" fill="#e0a800"/><rect x="29" y="25" width="11" height="2.6" rx="1.3" fill="#e2552f"/><rect x="31" y="31" width="7" height="2.2" rx="1.1" fill="#f09a80"/>`,
   altstore: `<path d="M32 15l13 27H37l-5-10.5L27 42h-8z" ${W}/><circle cx="32" cy="47.5" r="3" fill="#ffd23f"/>`,
   latchkey: `<rect x="19" y="29" width="26" height="20" rx="5" ${W}/><path d="M24 29v-5a8 8 0 0 1 16 0v5" ${S} stroke-width="4.5"/><circle cx="32" cy="38" r="3" fill="#c48a00"/>`,
@@ -323,14 +322,17 @@ const G = {
   folder: `<path d="M8 18a4 4 0 0 1 4-4h13l4 5h23a4 4 0 0 1 4 4v24a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z" fill="#e9b93e"/><path d="M8 26h48v21a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z" fill="#ffd96a"/><path d="M8 26h48v6H8z" fill="#fff" opacity=".35"/>`
 };
 const C = {
-  logo: ['#6fd0ff', '#0a5bd8'], scriptroom: ['#ff9a6b', '#e0391b'], altstore: ['#6db8ff', '#1452d9'], latchkey: ['#ffe17a', '#e9a100'],
+  scriptroom: ['#ff9a6b', '#e0391b'], altstore: ['#6db8ff', '#1452d9'], latchkey: ['#ffe17a', '#e9a100'],
   hearthwood: ['#8be06a', '#2f8f2a'], wobbly: ['#ffbf5a', '#ff6a00'], blindbox: ['#ffa5cf', '#e23b84'], kordex: ['#b48bff', '#5b21b6'],
   flds: ['#7a8a9c', '#2a3542'], cubexp: ['#9b85ff', '#4b2fd6'], pocketlife: ['#7cf0b0', '#18a35e'], dashdeck: ['#4a5bff', '#101d7a'],
   snapback: ['#5fe3e8', '#0d7c86'], revivos: ['#7ee2ff', '#0b8bd1'], dx2: ['#ff9bc4', '#d1236f'], kpa: ['#8cc8ff', '#2e6fd6'],
   fluxst: ['#ffc06b', '#ff6200'], omninet: ['#9be27a', '#3f8f2e'], wisp: ['#5ee6d0', '#0d9488'], msn: ['#73d7ff', '#1a7fd8'],
   gmod: ['#9ab0c8', '#3c536e'], github: ['#5c6b7c', '#111a24']
 };
-const icon = k => k === 'folder' ? `<svg class="gi" viewBox="0 0 64 64" aria-hidden="true">${G.folder}</svg>` : gicon(C[k][0], C[k][1], G[k]);
+let lid = 0;
+const LOGO = `<defs> <radialGradient id="LID_o" cx=".5" cy=".8" r=".75"><stop offset="0" stop-color="#ffd27a"/><stop offset=".45" stop-color="#ff7a1f"/><stop offset="1" stop-color="#b3320a"/></radialGradient> <linearGradient id="LID_gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity=".04"/></linearGradient> <linearGradient id="LID_rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2b8"/><stop offset="1" stop-color="#7a1f04"/></linearGradient> </defs> <circle cx="32" cy="32" r="30" fill="url(#LID_rim)"/> <circle cx="32" cy="32" r="28.5" fill="url(#LID_o)"/> <path d="M42.5 20.5C39 15.5 22.5 15 22.5 24.5S42.5 31 42.5 40.5 25 49.5 20.5 43" fill="none" stroke="#8a2a06" stroke-opacity=".45" stroke-width="8" stroke-linecap="round" transform="translate(0 1.6)"/> <path d="M42.5 20.5C39 15.5 22.5 15 22.5 24.5S42.5 31 42.5 40.5 25 49.5 20.5 43" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/> <path d="M8 27C10 14 20 6 32 6s22 8 24 21c-8 5-40 5-48 0z" fill="url(#LID_gl)"/>`;
+const logoSVG = () => { const n = 'L' + (++lid); return `<svg class="gi" viewBox="0 0 64 64" aria-hidden="true">${LOGO.replace(/LID/g, n)}</svg>`; };
+const icon = k => k === 'logo' ? logoSVG() : k === 'folder' ? `<svg class="gi" viewBox="0 0 64 64" aria-hidden="true">${G.folder}</svg>` : gicon(C[k][0], C[k][1], G[k]);
 
 /* ---------- data: [id, name, icon, url, description, platform, isNew, isSite] ---------- */
 const CATS = [
@@ -383,7 +385,7 @@ setView(saved || (matchMedia('(max-width:700px)').matches ? 'site' : 'desk'));
 /* ---------- desktop ---------- */
 document.getElementById('dicons').innerHTML = [['Scriptroom', 'https://scouted444.github.io/scriptroom/', 'scriptroom'], ['Scouted444 Store', 'https://scouted444.github.io/altstore/', 'altstore'], ['Latchkey', 'https://latchkey.pages.dev', 'latchkey'], ['GitHub', 'https://github.com/Scouted444', 'github']]
   .map(([n, u, k]) => `<a class="dic" href="${u}">${icon(k)}${esc(n)}</a>`).join('');
-document.getElementById('orb').innerHTML = `<svg viewBox="0 0 64 64" aria-hidden="true">${G.logo}</svg>`;
+document.getElementById('orb').innerHTML = `<svg viewBox="0 0 64 64" aria-hidden="true" style="position:relative;z-index:1"><path d="M42.5 20.5C39 15.5 22.5 15 22.5 24.5S42.5 31 42.5 40.5 25 49.5 20.5 43" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>`;
 document.getElementById('tbWin').innerHTML = icon('folder');
 document.getElementById('pins').innerHTML = [['Scriptroom', 'https://scouted444.github.io/scriptroom/', 'scriptroom'], ['Scouted444 Store', 'https://scouted444.github.io/altstore/', 'altstore'], ['Kordex', GH + 'Kordex', 'kordex'], ['Hearthwood', GH + 'hearthwood', 'hearthwood']]
   .map(([n, u, k]) => `<a class="tbtn" href="${u}" title="${esc(n)}" aria-label="${esc(n)}">${icon(k)}</a>`).join('');
