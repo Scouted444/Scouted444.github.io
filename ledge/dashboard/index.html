@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://*.supabase.co; img-src 'self' data: https://cdn.jsdelivr.net https://mc-heads.net; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'self'">
+<title>Ledge SMP</title>
+<link rel="icon" href="../icon.png">
+<link rel="preload" href="../pixel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../app.css">
+</head>
+<body>
+<div id="sky" aria-hidden="true"><i id="sun"></i><i id="stars"></i></div>
+<header>
+  <a id="brand" href="../"><img src="../ledge.png" alt="" width="64" height="64"><span id="name">Ledge SMP</span></a>
+  <div id="who"></div>
+</header>
+<nav id="tabs" aria-label="Pages"></nav>
+<main id="win" class="panel" tabindex="-1"></main>
+<footer>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</footer>
+<div id="tip" role="tooltip" hidden></div>
+<dialog id="dlg" class="panel"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>This page needs JavaScript.</noscript>
+<script src="../config.js"></script>
+<script type="module" src="../app.js"></script>
+</body>
+</html>
