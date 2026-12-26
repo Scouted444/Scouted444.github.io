@@ -1,0 +1,12 @@
+The page shows Minecraft's own textures, which belong to Mojang. They are linked from a public library
+(github.com/InventivetalentDev/minecraft-assets) and none of them are kept on this site. The files below are the backup.
+
+Block, item and creature textures
+---------------------------------
+tiles.png, items.webp, blocks.webp and the ui-*.png files are made from Trailers Vision by DiamondIsntHere and Roxtro.
+
+  Source:   https://modrinth.com/resourcepack/trailers-vision
+  License:  Creative Commons Attribution 4.0  https://creativecommons.org/licenses/by/4.0/
+
+Changes: cut into sheets, item pictures doubled in size with shading and highlights painted in, grass, leaves, water and potions coloured in, and blocks drawn from an angle for the
+item pictures. Beds, the shield and the pot are put together from the pack's wool, wood and iron.

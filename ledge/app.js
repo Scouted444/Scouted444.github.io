@@ -48,32 +48,10 @@ const act = (fn, done) => async ev => {
 const go = p => { location.hash = "#/" + p; };
 
 // ---- item pictures ----
-const TEX = "https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@26.3/assets/minecraft/textures/";
-const good = new Map();
-function shapes(id) {
-  const o = ["item/" + id, "block/" + id, "block/" + id + "_front", "block/" + id + "_side", "block/" + id + "_top"];
-  const base = id.replace(/^(waxed|infested)_/, ""), cut = base.replace(/_(slab|stairs|wall|fence_gate|fence|button|pressure_plate|carpet)$/, "");
-  if (cut !== base && !/carpet$/.test(id)) o.unshift("block/" + cut + "_planks"); if (cut !== base) o.unshift("block/" + cut, "block/" + cut + "s");
-  if (cut !== id) o.push("block/" + cut, "block/" + cut + "s", "block/" + cut + "_planks", "block/" + cut + "_wool");
-  const own = { snow_block: "block/snow", magma_block: "block/magma", crossbow: "item/crossbow_standby", compass: "item/compass_00", clock: "item/clock_00", tipped_arrow: "item/tipped_arrow_base", chest: "block/oak_planks", smooth_stone_slab: "block/smooth_stone", enchanted_golden_apple: "item/golden_apple", spawner: "block/spawner", glass_pane: "block/glass", crafting_table: "block/crafting_table_front" }[id];
-  if (id.endsWith("_bed") || id.endsWith("_carpet")) o.unshift("block/" + id.replace(/_(bed|carpet)$/, "_wool"));
-  if (own) o.unshift(own);
-  if (id.endsWith("_wood") || id.endsWith("_hyphae")) o.unshift("block/" + id.replace("_wood", "_log").replace("_hyphae", "_stem"));
-  return [...new Set(o)];
-}
 const word = id => h("span", { class: "word" }, id.split("_").map(w => w[0]).join("").slice(0, 3).toUpperCase());
-function pic(id) {
-  if (good.get(id) === null) return word(id);
-  const list = good.has(id) ? [good.get(id)] : shapes(id);
-  let i = 0;
-  const im = h("img", { alt: "", width: 40, height: 40, decoding: "async" });
-  im.addEventListener("load", () => good.set(id, list[i]));
-  im.addEventListener("error", () => { if (++i < list.length) im.src = TEX + list[i] + ".png"; else { good.set(id, null); im.replaceWith(word(id)); } });
-  im.src = TEX + list[0] + ".png";
-  return im;
-}
+const pic = id => window.ItemPic?.(id) || word(id);
 const slot = (it, small) => h("span", { class: "slot" + (small ? " s" : "") }, it && it.id && [pic(it.id), it.ench && h("span", { class: "shine" }), it.n > 1 && h("b", {}, it.n)]);
-const face = n => h("img", { class: "face", alt: "", width: 28, height: 28, loading: "lazy", src: `https://mc-heads.net/avatar/${encodeURIComponent(n)}/28` });
+const face = n => n.startsWith(".") ? h("span", { class: "face bedrock", title: "Bedrock player" }, (n[1] || "?").toUpperCase()) : h("img", { class: "face", alt: "", width: 28, height: 28, loading: "lazy", src: `https://mc-heads.net/avatar/${encodeURIComponent(n)}/28` });
 const person = (n, extra) => h("a", { class: "name", href: "#/player/" + encodeURIComponent(n) }, face(n), n, extra);
 
 const about = it => [h("div", {}, h("strong", {}, it.name)), it.ench && h("div", { class: "g" }, it.ench), (it.lore || []).map(l => h("div", { class: "g" }, l)), it.max && h("div", { class: "g" }, `Durability ${it.left} of ${it.max}`), it.inside && h("div", { class: "g" }, "Inside: " + it.inside.slice(0, 6).join(", ") + (it.inside.length > 6 ? ` and ${it.inside.length - 6} more` : ""))];
@@ -159,9 +137,9 @@ function sky(time, storm) {
 // ---- state and routing ----
 let me = null, info = null, timers = [], view = 0;
 const every = (ms, fn) => { const v = view; timers.push(setInterval(() => { if (v === view && !document.hidden) Promise.resolve(fn()).catch(() => {}); }, ms)); };
-const TABS = [["", "Server", "block/grass_block_side"], ["market", "Market", "item/gold_ingot"], ["orders", "Orders", "item/writable_book"], ["prices", "Prices", "item/emerald"], ["top", "Leaderboards", "item/totem_of_undying"], ["you", "You", "item/name_tag"], ["staff", "Staff", "item/iron_sword", 1], ["control", "Control room", "item/redstone", 2]];
+const TABS = [["", "Server", "grass_block"], ["market", "Market", "gold_ingot"], ["orders", "Orders", "writable_book"], ["prices", "Prices", "emerald"], ["top", "Leaderboards", "totem_of_undying"], ["you", "You", "name_tag"], ["staff", "Staff", "iron_sword", 1], ["control", "Control room", "redstone", 2]];
 function tabs(cur) {
-  $("#tabs").replaceChildren(...TABS.filter(t => !t[3] || me && me.role >= t[3]).map(([p, n, ic]) => h("a", { href: "#/" + p, "aria-current": cur === p ? "page" : null }, h("img", { src: TEX + ic + ".png", alt: "", onerror: e => e.target.remove() }), n)));
+  $("#tabs").replaceChildren(...TABS.filter(t => !t[3] || me && me.role >= t[3]).map(([p, n, ic]) => h("a", { href: "#/" + p, "aria-current": cur === p ? "page" : null }, pic(ic), n)));
   const c = $("#tabs [aria-current]"); if (c) $("#tabs").scrollLeft = c.offsetLeft - 60;
   $("#who").replaceChildren(me ? h("a", { class: "btn", href: "#/you" }, face(me.name), h("span", { class: "hide-s" }, me.name)) : h("a", { class: "btn", href: "#/you" }, "Sign in"));
 }
@@ -201,7 +179,7 @@ PAGES[""] = async r => {
   const [s, sales, rich] = await Promise.all([status(), api("sales"), api("leaderboard?by=money")]);
   const on = h("div", { class: "stack" }), ch = h("div");
   const players = () => on.replaceChildren(h("h1", {}, info.online.length === 0 ? "Nobody's on right now" : info.online.length === 1 ? "1 player is on" : `${info.online.length} players are on`),
-    info.online.length ? h("div", { class: "row", style: "gap:8px 16px" }, info.online.slice(0, 60).map(p => person(p.name))) : h("p", {}, "Join and have the nest to yourself."),
+    info.online.length ? h("div", { class: "row", style: "gap:8px 16px" }, info.online.slice(0, 60).map(p => person(p.name))) : h("p", {}, "Join and have the place to yourself."),
     info.address ? h("div", { class: "row" }, h("input", { class: "grow", readonly: true, value: info.address, "aria-label": "Server address", onfocus: e => e.target.select() }), h("button", { class: "go", onclick: act(async () => { try { await navigator.clipboard.writeText(info.address); } catch { const i = on.querySelector("input"); i.select(); document.execCommand("copy"); } }, "Address copied") }, "Copy address")) : null,
     h("p", { class: "soft" }, `Java Edition ${info.version}, up to ${info.max} players.`));
   const hist = async () => { const d = await api("history?range=" + range); ch.replaceChildren(h("div", { class: "stack" }, chart("Players online", d.map(p => [p[0], p[1]]), v => String(Math.round(v)), { min: 0, span: 3 }), choose([["24h", "Last day"], ["7d", "Last week"], ["30d", "Last month"]], range, v => { range = v; hist(); }, "Time range"))); };
@@ -300,7 +278,7 @@ function signin() {
   return h("div", { class: "stack", style: "max-width:520px" }, h("h1", {}, "Sign in from the game"), h("p", {}, "Join the server, type ", h("strong", {}, "/dashboard"), " and click the link it gives you. There's no password to make or remember."),
     h("form", { class: "form", onsubmit: act(async e => { await enter(new FormData(e.target).get("code")); }) }, h("label", { class: "grow" }, "Or type the last part of the link here", h("input", { name: "code", autocomplete: "off", spellcheck: false, required: true })), h("button", { class: "go" }, "Sign in")));
 }
-async function enter(code) { const a = await api("signin", { code: String(code).trim().split("/").pop() }); if (a.token) keep(a.token); await whoami(); toast("Signed in as " + me.name); if (location.hash === "#/you") route(); else location.replace("#/you"); }
+async function enter(code) { const a = await api("signin", { code: String(code).trim().split("/").pop().toUpperCase() }); if (a.token) keep(a.token); await whoami(); toast("Signed in as " + me.name); if (location.hash === "#/you") route(); else location.replace("#/you"); }
 PAGES.signin = async (r, code) => { try { await enter(code); } catch (e) { add(r, [empty(e.message), signin()]); } };
 
 function ledger(load) {
@@ -423,7 +401,7 @@ async function serverPage(out) {
       CLOUD && host(p, draw),
       s && [
         h("section", { class: "stack" }, h("h2", {}, "Who can join"), flip("Closed for maintenance. Only staff can join", s.closed, { do: "maintenance" }), h("form", { class: "form", onsubmit: send(e => ({ do: "maintenance", on: String(s.closed), value: new FormData(e.target).get("t") }), "Message saved") }, h("label", { class: "grow" }, "What everyone else is told", h("input", { name: "t", value: s.closedText, maxlength: 200 })), h("button", {}, "Save message")),
-          flip("Only players on the list below", s.whitelist, { do: "whitelist" }), h("form", { class: "form", onsubmit: send(e => ({ do: "allow", value: new FormData(e.target).get("n") }), "Added") }, h("label", { class: "grow" }, "Add a player", h("input", { name: "n", required: true, maxlength: 16, autocomplete: "off" })), h("button", {}, "Add")),
+          flip("Only players on the list below", s.whitelist, { do: "whitelist" }), h("form", { class: "form", onsubmit: send(e => ({ do: "allow", value: new FormData(e.target).get("n") }), "Added") }, h("label", { class: "grow" }, "Add a player. Put a dot first for Bedrock, like .Steve", h("input", { name: "n", required: true, maxlength: 17, autocomplete: "off" })), h("button", {}, "Add")),
           s.listed.length ? h("div", { class: "row" }, s.listed.map(n => h("span", { class: "chip" }, face(n), n, h("button", { class: "plain small", "aria-label": "Remove " + n, onclick: send({ do: "disallow", value: n }, "Removed") }, "Remove")))) : h("p", { class: "soft" }, "Nobody's on the list.")),
         h("section", { class: "stack" }, h("h2", {}, "Features"), h("p", {}, "Switch off anything you don't want for now. Admins can still use it."), h("div", { class: "flips" }, Object.entries(s.features).map(([k, v]) => flip(pretty(k), v, { do: "feature", value: k })))),
         h("section", { class: "stack" }, h("h2", {}, "World"), h("div", { class: "flips" }, Object.entries(s.rules).map(([k, v]) => flip(k, v, { do: "rule", value: k }))),
@@ -445,7 +423,7 @@ function host(p, draw) {
 }
 
 // ---- the Website page: every word on the public site, with the real thing beside it ----
-const PLACES = { sell: "Giant pickaxe", crates: "Crates", market: "Treasure chest", afk: "Camp", jump: "Plank" };
+const PLACES = { sell: "Giant pickaxe", crates: "Crates", wheel: "Prize wheel", knight: "Boss Night arena", king: "King of the Ledge", market: "Treasure chest", afk: "Camp", jump: "Plank" };
 const merge = (a, b) => { for (const k in b) if (b[k] && typeof b[k] === "object" && !Array.isArray(b[k]) && a[k]) merge(a[k], b[k]); else a[k] = b[k]; return a; };
 async function sitePage(out) {
   const base = structuredClone(CFG); for (const k of ["api", "dashboard", "version"]) delete base[k];
