@@ -16,7 +16,7 @@ window.LEDGE = {
     sell: { on: true, title: "Sell anything", text: "/sell opens a box. Fill it, close it, get paid. Selling a lot of one kind pays up to double." },
     crates: { on: true, title: "Pick your prize", text: "Crates show you everything inside and you take one. Everyone online gets a key every hour." },
     wheel: { on: true, title: "Spin once a day", text: "The first /spin each day is free. Within ten spins you're sure to land something good." },
-    knight: { on: true, title: "Boss Night", text: "Fridays at 7 PM Eastern, everyone against the Boss Knight. Lose and you still keep your things." },
+    knight: { on: true, title: "Boss Night", text: "A different giant boss every night at 7 PM Eastern. Beat it together and split the money. Lose and you keep your things." },
     king: { on: true, title: "King of the Ledge", text: "Every hour. Stand on the crown for 60 seconds while everyone tries to knock you off." },
     market: { on: true, title: "Players run the market", text: "List things with /ah, or post an order and let people bring you what you need." },
     afk: { on: true, title: "AFK pays", text: "Sit by this fire and you get a shard a minute. Spend them with /shardshop." },

@@ -16,6 +16,16 @@ function slot(id, n, under, name, more, shine) {
 }
 function gui(title, list, cols) { const g = el("div", null, "gui"); g.append(el("h3", title)); const l = el("div", null, "slots"); l.style.setProperty("--n", cols); if (cols < 5) g.classList.add("small"); l.append(...list); g.append(l); return g; }
 
+// ---- the next boss ----
+const BOSSES = ["The Boss Knight", "Cinder, Queen of Ash", "The Echo", "Old Tusk", "The Hexer", "Webmother", "Rustjaw", "The Hollow", "Captain Brine"]; let bossNow = null; // same order as Foe.java
+/** What the server says, or the usual 7 PM Eastern worked out here while it's asleep. */
+function nextBoss() {
+  const now = Date.now(); if (bossNow?.live || bossNow?.at > now) return bossNow;
+  for (let d = 0; d < 2; d++) { const day = new Date(now + d * 864e5).toLocaleDateString("en-CA", { timeZone: "America/New_York" }); for (const h of [23, 24]) { const at = Date.parse(day + "T00:00:00Z") + h * 36e5; if (+new Date(at).toLocaleString("en-US", { timeZone: "America/New_York", hour: "numeric", hourCycle: "h23" }) === 19 && at > now) return { at, name: BOSSES[(Date.parse(day) / 864e5 + 7) % BOSSES.length] }; } }
+}
+function tick() { const c = document.getElementById("clock"), n = c && nextBoss(); if (!n) return; const s = Math.max(0, (n.at - Date.now()) / 1000 | 0), p = v => String(v).padStart(2, "0"); c.firstChild.textContent = n.live ? "Fighting now" : `${p(s / 3600 | 0)}:${p((s / 60 | 0) % 60)}:${p(s % 60)}`; c.lastChild.textContent = n.live ? n.name : "until " + n.name; }
+setInterval(tick, 1000);
+
 // ---- what the page says ----
 const usd = c => "$" + (c / 100).toLocaleString("en-US", { minimumFractionDigits: c % 100 ? 2 : 0 });
 const short = c => { let v = c / 100, i = 0; while (v >= 1000 && i < 4) { v /= 1000; i++; } return "$" + (i ? Math.floor(v * 100) / 100 : Math.floor(v)) + ["", "K", "M", "B", "T"][i]; };
@@ -25,7 +35,7 @@ const LOOT = {
   sell: () => gui("Sell", PAY.map(([i, c]) => slot(i, 0, usd(prices?.get(i) ?? c), null, "for each one")), 5),
   crates: () => gui("Pick one", [slot("diamond", 12, null, null, "Common crate"), slot("diamond_sword", 0, null, null, "Common crate", 1), slot("golden_apple", 8, null, null, "Common crate"), slot("totem_of_undying", 3, null, null, "Rare crate"), slot("shulker_box", 2, null, null, "Rare crate"), slot("enchanted_book", 0, null, "Mending book", "Rare crate", 1), slot("elytra", 0, null, null, "Amethyst crate", 1), slot("netherite_chestplate", 0, null, null, "Amethyst crate", 1), slot("blaze_spawn_egg", 0, null, "Blaze spawner", "Amethyst crate"), slot("diamond_pickaxe", 0, null, "Amethyst pickaxe", "Mines 3x3", 1)], 5),
   wheel: () => gui("Prizes", [slot("netherite_sword", 0, "1 in 2,500", "Ledgebreaker", "Sharpness 8. Every 5th hit calls lightning", 1), slot("netherite_pickaxe", 0, "1 in 1,667", "Cliffcracker", "Mines 3x3 and smelts the ore", 1), slot("elytra", 0, "1 in 667"), slot("totem_of_undying", 0, "1 in 83"), slot("diamond", 3, "1 in 8")], 5),
-  knight: () => gui("For beating him", [slot("gold_ingot", 0, "$5,000+", "Money", "More if you hit harder"), slot("amethyst_shard", 10, "or more", "Shards"), slot("trial_key", 0, "for all", "Common key"), slot("ominous_trial_key", 0, "top hit", "Rare key", "For the most damage"), slot("netherite_helmet", 0, "forever", "Knight's judgment", "A kill effect you can't buy", 1)], 5),
+  knight: () => gui("For winning", [slot("gold_ingot", 0, "$5,000+", "Money", "More if you hit harder"), slot("amethyst_shard", 10, "or more", "Shards"), slot("trial_key", 0, "for all", "Common key"), slot("ominous_trial_key", 0, "top hit", "Rare key", "For the most damage"), slot("netherite_helmet", 0, "forever", "Knight's judgment", "A kill effect you can't buy", 1)], 5),
   king: () => gui("For the winner", [slot("gold_ingot", 0, "$10,000", "Money"), slot("amethyst_shard", 20, "shards", "Shards"), slot("trial_key", 0, "1 key", "Common key")], 3),
   market: () => { const l = sales.length ? sales : [["netherite_sword", 1], ["elytra", 1], ["ancient_debris", 12], ["golden_carrot", 64]].map(([id, n]) => ({ id, n, name: nice(id) })), g = el("div", null, "gui"); g.append(el("h3", sales.length ? "Just sold" : "Auction house")); const u = el("ul", null, "lots"); for (const x of l.slice(0, 4)) { const i = el("li"), b = el("span", null, "slot"); b.append(pic(x.id)); if (x.n > 1) b.append(el("i", x.n)); i.append(b, el("span", x.name)); if (x.price) i.append(el("b", short(x.price))); u.append(i); } g.append(u); return g; },
   afk: () => gui("Shard shop", [slot("trial_key", 0, "40", "Common key", "40 shards"), slot("shulker_box", 0, "120", null, "120 shards"), slot("enchanted_golden_apple", 0, "250", null, "250 shards", 1), slot("diamond_pickaxe", 0, "900", "Amethyst pickaxe", "900 shards. Mines 3x3", 1), slot("elytra", 0, "1,500", null, "1,500 shards")], 5)
@@ -57,6 +67,7 @@ function build() {
   for (const k of on) {
     const s = el("section", null, "stop" + (W && W.side(k) > 0 ? " r" : "")), b = el("div", null, "say"); s.id = k;
     b.append(el("h2", site.stops[k].title), words(site.stops[k].text));
+    if (k === "knight") { const c = el("p", null, "clock"); c.id = "clock"; c.append(el("b"), el("span")); b.append(c); tick(); }
     if (LOOT[k]) b.append(LOOT[k]());
     s.append(b); out.push(s);
   }
@@ -109,7 +120,7 @@ if (parent !== self) try { parent.postMessage({ ledge: "ready" }, location.origi
 
 const json = async u => { const r = await fetch(u); if (!r.ok) throw 0; return r.json(); };
 async function home(first) { // the game server itself is serving this page
-  const s = await json(API + "status"); if (!Array.isArray(s?.online)) throw 0;
+  const s = await json(API + "status"); if (!Array.isArray(s?.online)) throw 0; bossNow = s.asleep ? null : s.boss || null; tick();
   const was = live && live.online.length + closed + !!live.asleep; live = s; closed = !!s.closed;
   if (first) { const [o, p, q] = await Promise.all([json(API + "site"), json(API + "prices").catch(() => []), json(API + "sales").catch(() => [])]); if (parent === self) site = merge(site, o); if (!site.address && s.address) site.address = s.address; if (!CFG.api && s.name) site.name = s.name; prices = new Map(p.map(x => [x.id, x.price])); sales = q; apply(); }
   else { sales = await json(API + "sales").catch(() => sales); hud(); if (site.sky === "server") W?.sky("server", s.time); if (was !== s.online.length + closed + !!s.asleep) { const h = $(".hint"); if (h) h.textContent = closed ? "Closed for maintenance" : s.asleep ? "The server is asleep. Start it from the dashboard" : s.online.length ? `${s.online.length} playing right now` : "Nobody's on. Be first."; } }

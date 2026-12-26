@@ -41,6 +41,8 @@ b.cmd { color: #ffe14d; font-weight: 700; white-space: nowrap; }
 .tab { list-style: none; margin: 16px 0 0; padding: 0; width: min(420px, 100%); font-size: 17px; }
 .tab li { display: flex; align-items: center; gap: 12px; padding: 5px 12px 5px 8px; background: #000000b0; } .tab li + li { border-top: 2px solid #ffffff1c; } .tab b { color: #76e87f; font-variant-numeric: tabular-nums; white-space: nowrap; margin-left: auto; } .tab .pic { width: 32px; }
 
+.clock { margin: 14px 0 0; padding: 8px 14px 10px; width: fit-content; max-width: 100%; background: #000000c4; border: 3px solid #000; box-shadow: inset 0 0 0 2px #ffffff24; line-height: 1.2; } .clock b { display: block; font: clamp(44px, 12vw, 64px)/.95 Pixel; color: #ffd84a; font-variant-numeric: tabular-nums; } .clock span { background: none !important; padding: 0 !important; font-size: 17px; }
+
 /* items, and the inventory window they sit in */
 .pic { display: block; width: 32px; aspect-ratio: 1; flex: none; image-rendering: pixelated; background-repeat: no-repeat; } .pic.cube { image-rendering: auto; }
 .gui { margin-top: 16px; width: min(400px, 100%); padding: 9px 12px 12px; color: #3b3b3b; background: #c6c6c6; border: 3px solid; border-color: #fff #555 #555 #fff; box-shadow: 0 -3px #000, 3px 0 #000, 0 3px #000, -3px 0 #000; }
