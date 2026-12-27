@@ -63,7 +63,8 @@ button.slot { cursor: help; } button.slot:hover::after, button.slot:focus-visibl
 #join { min-height: 100lvh; padding-top: 12vh; padding-bottom: 150px; align-items: end; }
 #join .say { width: min(560px, 100%); } #join .menu { margin: 22px 0 0; width: 100%; }
 #join details { margin-top: 18px; } #join summary { cursor: pointer; pointer-events: auto; font: 26px/1 Pixel; text-shadow: 2px 2px 0 #000; width: max-content; padding: 6px 0; } #join ol { margin: 8px 0 0; padding: 10px 16px 10px 38px; background: #000000b5; font-size: 17px; }
-.fine { font-size: 14px; margin-top: 18px; text-shadow: 1px 1px 0 #000; }
+.fine { position: absolute; inset: auto 0 104px; margin: 0; padding: 0 12px; font-size: 10px; line-height: 1.35; text-align: center; color: #ffffffa6; text-shadow: 1px 1px 0 #0009; }
+.fine a { color: inherit; text-decoration: none; }
 
 /* hud */
 #bar { position: fixed; z-index: 5; left: 50%; bottom: 14px; transform: translateX(-50%); display: grid; grid-template-columns: repeat(var(--n, 9), min(58px, calc((100vw - 34px) / var(--n, 9)))); padding: 3px; background: #000000a8; outline: 3px solid #000; box-shadow: inset 0 0 0 3px #9b9b9b; }
@@ -79,7 +80,7 @@ button.slot { cursor: help; } button.slot:hover::after, button.slot:focus-visibl
 @media (max-width: 860px) {
   body { font-size: 18px; } main > section { padding-inline: 18px; }
   #mark { left: 12px; top: 12px; width: 52px; } .top #mark { transform: translate(calc(50vw - 12px - 52px), 2px) scale(2); } .down #mark { transform: translateY(-90px); }
-  #join { padding-top: 40px; padding-bottom: 112px; } #join .menu { margin-top: 16px; } #join details { margin-top: 10px; } .fine { margin-top: 12px; }
+  #join { padding-top: 40px; padding-bottom: 126px; } .fine { bottom: calc(80px + env(safe-area-inset-bottom)); } #join .menu { margin-top: 16px; } #join details { margin-top: 10px; }
   .stop { align-items: end; } .stop .say { margin-bottom: calc(47vh + 92px); } .r .say { margin-left: 0; }
   .say h2 { font-size: clamp(42px, 12vw, 60px); margin-bottom: 12px; } .say p > span { line-height: 1.68; } .gui { margin-top: 12px; } #bar { bottom: calc(10px + env(safe-area-inset-bottom)); }
   #board, #log, .corner { display: none; } #splash { font-size: 24px; }

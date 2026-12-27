@@ -44,7 +44,8 @@ nav a:focus-visible { outline-offset: -5px; outline-color: #000; box-shadow: non
 
 .panel { background: var(--face); border: 3px solid; border-color: var(--lit) var(--dim) var(--dim) var(--lit); box-shadow: 0 -3px #000, 3px 0 #000, 0 3px #000, -3px 0 #000; }
 main.panel { padding: 22px; min-height: 420px; display: grid; gap: 26px; align-content: start; }
-footer { padding: 16px 4px 0; font-size: 13px; color: #fff; text-shadow: 1px 1px 0 #1c2436; }
+footer { padding: 20px 4px 0; font-size: 10px; line-height: 1.4; text-align: center; color: #ffffffa6; text-shadow: 1px 1px 0 #1c2436; }
+footer a { color: inherit; text-decoration: none; }
 
 .cols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 26px 30px; }
 .stack { display: grid; gap: 12px; align-content: start; min-width: 0; }

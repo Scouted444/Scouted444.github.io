@@ -1,6 +1,6 @@
 "use strict";
 // Pictures of every item. The game's own textures are linked from a public Minecraft library; nothing of Mojang's is kept here.
-// If the library can't be reached, the page uses its own sheets: Trailers Vision by DiamondIsntHere and Roxtro, CC BY 4.0. See textures-license.txt.
+// If the library can't be reached, the page uses its own sheets: Trailers Vision by DiamondIsntHere and Roxtro, CC BY 4.0. https://creativecommons.org/licenses/by/4.0/
 window.GameTex = (() => {
 const LIB = "https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@26.3/assets/minecraft/textures/", got = new Map(), made = new Map();
 const image = p => { if (!got.has(p)) got.set(p, new Promise((ok, no) => { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => ok(i); i.onerror = () => no(Error(p)); i.src = LIB + p + ".png"; })); return got.get(p); };
